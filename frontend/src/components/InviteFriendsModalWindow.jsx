@@ -4,6 +4,7 @@ import {useNavigate} from "react-router-dom";
 import LoginPage from "../pages/auth/LoginPage.jsx";
 import './InviteFriendsModalWindow.css';
 import { CgCloseR } from "react-icons/cg";
+import Divider from "./Divider.jsx";
 
 const InviteFriendsModalWindow = (props) => {
     const {
@@ -84,26 +85,29 @@ const InviteFriendsModalWindow = (props) => {
             <div className="invite__friends__modal__window__content">
                 <CgCloseR size="20" onClick={onClose} className={"invite__friends__modal__window__close"} />
 
-                <div>
+                <div className="invite__friends__modal__window__header">
                     <p>Пригласить друзей</p>
                     <p>Выберите друзей которых хотите пригласить в событие {eventName}</p>
                 </div>
 
-                <div>
+                <Divider/>
+
+                <div className="invite__friends__modal__window__friends__search__bar">
                     <input type="text" placeholder="Поиск друзей по имени"/>
                 </div>
 
-                <form onSubmit={handleSubmit}>
+                <form className="invite__friends__modal__window__select__form" onSubmit={handleSubmit}>
                     {friends.length > 0 ? (
                         friends.map((friend) => (
-                            <div key={friend.id}>
-                                <p>{friend.firstname} {friend.lastname}</p>
+                            <div className="invite__friends__modal__window__select__friend" key={friend.id}>
                                 <input
                                     value={friend.userId}
                                     type="checkbox"
                                     onChange={handleSelect}
                                     checked={selected.includes(friend.userId)}
+                                    id={friend.userId}
                                 />
+                                <label for={friend.userId}>{friend.firstname} {friend.lastname}</label>
                             </div>
                         ))
                     ) : (<div>У вас нет друзей :(</div>)}

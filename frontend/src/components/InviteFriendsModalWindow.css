@@ -28,4 +28,82 @@
     padding: 10px 20px;
     position: relative;
     border-radius: 12px;
+    min-width: 400px;
+    max-width: 540px;
+    width: 100%;
+
+    min-height: 200px;
+    max-height: 600px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.invite__friends__modal__window__friends__search__bar {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.invite__friends__modal__window__friends__search__bar > input {
+    width: 100%;
+    padding: 5px 7px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    box-shadow: 0 0 8px rgba(15, 23, 42, 0.04);
+}
+
+.invite__friends__modal__window__friends__search__bar > input:focus {
+    outline: none;
+}
+
+.invite__friends__modal__window__header {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.invite__friends__modal__window__header > p:first-child {
+    font-weight: bold;
+    font-size: 24px;
+}
+
+.invite__friends__modal__window__header > p:last-child {
+    font-size: 16px;
+    color: var(--text-muted);
+}
+
+.invite__friends__modal__window__select__form {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.invite__friends__modal__window__select__form > button {
+    width: fit-content;
+    align-self: center;
+    padding: 5px 7px;
+    border: none;
+    background: var(--secondary);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    font-weight: bold;
+}
+
+.invite__friends__modal__window__select__form > button:hover {
+    background: var(--secondary-hover);
+}
+
+.invite__friends__modal__window__select__friend {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+}
+
+.invite__friends__modal__window__select__friend > label,
+.invite__friends__modal__window__select__friend > input {
+    cursor: pointer;
 }
