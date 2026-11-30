@@ -117,7 +117,25 @@
 .friend__list {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 0 8px rgba(15, 23, 42, 0.04);
+}
+
+.profile__friends__load_more_btn {
+    margin: 10px;
+    font-size: 18px;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    background: none;
+    padding: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.profile__friends__load_more_btn:hover {
+    background: var(--violet-background);
 }
 
 .friend__list .name {
@@ -134,9 +152,8 @@
 .friend__list a {
     display: flex;
     flex-direction: column;
-    gap: 2px;
     text-decoration: none;
-    background-color: var(--violet-background);
+    /*background-color: var(--violet-background);*/
     padding: 10px 20px;
     border-radius: 6px;
     transition: 0.2s;

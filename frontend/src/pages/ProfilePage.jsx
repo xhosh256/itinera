@@ -28,7 +28,11 @@ const ProfilePage = () => {
     const [friendRequestPending, setFriendRequestPending] = useState(false);
 
     const [myProfile, setMyProfile] = useState(null);
+
     const [myFriends, setMyFriends] = useState(null);
+    const [hasMore, setHasMore] = useState(false);
+    const [totalFriends, setTotalFriends] = useState(null);
+
     const [profile, setProfile] = useState(null);
     const [events, setEvents] = useState([]);
     const [activeTab, setActiveTab] = useState("created");
@@ -36,6 +40,21 @@ const ProfilePage = () => {
     const [eventsPage, setEventsPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
 
+    const loadMoreFriends = async () => {
+        if(!hasMore) return;
+
+        const response = await fetch(`http://localhost:8080/api/v1/friendships/friends/${userId}?page=${Math.floor(myFriends.length / 5)}`, {
+            method: "GET",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+        const data = await response.json();
+
+        setHasMore(data.totalPages - 1 > data.number);
+        setMyFriends(prev => [...prev, ...data.content]);
+    }
 
     useEffect(() => {
         if(!user) return;
@@ -59,7 +78,9 @@ const ProfilePage = () => {
             }
 
             const data = await response.json();
-            setMyFriends(data);
+            setMyFriends(data.content);
+            setHasMore(data.totalPages-1 > data.number);
+            setTotalFriends(data.totalElements);
         }
 
         fetchFriends()
@@ -292,20 +313,27 @@ const ProfilePage = () => {
 
                     <div className="profile__friends">
                         <div className="friend__layout">
-                            <p style={{fontWeight: "bold", fontSize: "18px"}}>Друзья</p>
+                            <div style={{display: "flex", justifyContent: "space-between", alignItems: "center"}}>
+                                <p style={{fontWeight: "bold", fontSize: "18px"}}>Друзья</p>
+                                <p style={{background: "#f3f3f3", padding: "4px 8px", borderRadius: "6px", fontSize: "16px", lineHeight: 1}}>{totalFriends}</p>
+                            </div>
+
 
                             {(Number(userId) === user.id) &&
                                 <Link className="friend__requests" to={`/friends/requests`}>Заявки в друзья</Link>}
 
                             <div className="friend__list">
-                                {myFriends.content.map((friend) => (
+                                {myFriends.map((friend, index) => (
                                     <div key={friend.id}>
                                         <Link to={`/profile/${friend.userId}`}>
                                             <p className="name">{friend.firstname} {friend.lastname}</p>
                                             <p className="username">@{friend.username}</p>
                                         </Link>
+                                        {index !== myFriends.length - 1 && <div style={{margin: 0}} className="divider"></div>}
                                     </div>
                                 ))}
+
+                                {hasMore && <button onClick={loadMoreFriends} className="profile__friends__load_more_btn">Загрузить еще</button>}
                             </div>
                         </div>
 
