@@ -336,13 +336,13 @@
     background: var(--success-primary);
     border: none;
     border-radius: 12px;
-    transition: 0.2s;
     font-size: 14px;
     font-weight: bold;
+    cursor: pointer;
     color: var(--success-text);
+    transition: 0.2s ease;
 }
 
 .send__friend__request__button:hover {
     background: var(--success-hover);
-    cursor: pointer;
 }

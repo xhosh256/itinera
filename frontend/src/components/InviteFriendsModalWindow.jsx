@@ -16,13 +16,30 @@ const InviteFriendsModalWindow = (props) => {
     const {user, setUser} = useContext(AuthContext);
     const navigate = useNavigate();
     const [friends, setFriends] = useState([]);
+    const [hasMore, setHasMore] = useState(false);
     const [selected, setSelected] = useState([]);
+
+    const loadMoreFriends = async () => {
+        if(!hasMore || !user) return;
+
+        const response = await fetch(`http://localhost:8080/api/v1/friendships/friends/${user.id}?page=${Math.floor(friends.length / 5)}`, {
+            method: "GET",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+        const data = await response.json();
+
+        setHasMore(data.totalPages - 1 > data.number);
+        setFriends(prev => [...prev, ...data.content]);
+    }
 
     useEffect(() => {
         if(!user) return;
 
         const fetchFriends = async () => {
-            const response = await fetch(`http://localhost:8080/api/v1/friendships/friends/${user.id}?size=10`, {
+            const response = await fetch(`http://localhost:8080/api/v1/friendships/friends/${user.id}`, {
                 method: 'GET',
                 credentials: 'include',
                 headers: {
@@ -41,6 +58,7 @@ const InviteFriendsModalWindow = (props) => {
 
             const data = await response.json();
             setFriends(data.content);
+            setHasMore(data.number < data.totalPages - 1);
         }
 
         fetchFriends();
@@ -97,20 +115,28 @@ const InviteFriendsModalWindow = (props) => {
                 </div>
 
                 <form className="invite__friends__modal__window__select__form" onSubmit={handleSubmit}>
-                    {friends.length > 0 ? (
-                        friends.map((friend) => (
-                            <div className="invite__friends__modal__window__select__friend" key={friend.id}>
-                                <input
-                                    value={friend.userId}
-                                    type="checkbox"
-                                    onChange={handleSelect}
-                                    checked={selected.includes(friend.userId)}
-                                    id={friend.userId}
-                                />
-                                <label for={friend.userId}>{friend.firstname} {friend.lastname}</label>
-                            </div>
-                        ))
-                    ) : (<div>У вас нет друзей :(</div>)}
+                    <div className="invite__friends__modal__window__select__form__items">
+                        {friends.length > 0 ? (
+                            friends.map((friend, index) => (
+                                <>
+                                    <div className="invite__friends__modal__window__select__friend" key={friend.id}>
+                                        <input
+                                            value={friend.userId}
+                                            type="checkbox"
+                                            onChange={handleSelect}
+                                            checked={selected.includes(friend.userId)}
+                                            id={friend.userId}
+                                        />
+                                        <label htmlFor={friend.userId}>{friend.firstname} {friend.lastname}</label>
+                                    </div>
+                                    {index !== friends.length - 1 && <Divider/>}
+                                </>
+                            ))
+                        ) : (<div>У вас нет друзей :(</div>)}
+
+                        {hasMore && <button onClick={loadMoreFriends} className="invite__friends__modal__window__load_more_btn">Загрузить еще</button>}
+                    </div>
+
                     <button>Пригласить</button>
                 </form>
             </div>
