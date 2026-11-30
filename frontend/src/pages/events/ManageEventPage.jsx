@@ -1,12 +1,12 @@
 import {Link, useNavigate, useParams} from "react-router-dom";
-import Header from "../components/Header.jsx";
+import Header from "../../components/Header.jsx";
 import {useContext, useEffect, useState} from "react";
-import AuthContext from "../context/AuthContext.jsx";
-import LoginPage from "./auth/LoginPage.jsx";
+import AuthContext from "../../context/AuthContext.jsx";
+import LoginPage from "../auth/LoginPage.jsx";
 import './ManageEventPage.css'
-import EventComponent from "../components/EventComponent.jsx";
-import InviteFriendsModalWindow from "../components/InviteFriendsModalWindow.jsx";
-import Divider from "../components/Divider.jsx";
+import EventComponent from "../../components/EventComponent.jsx";
+import InviteFriendsModalWindow from "../../components/InviteFriendsModalWindow.jsx";
+import Divider from "../../components/Divider.jsx";
 import {FaCircleCheck , FaUserGroup} from "react-icons/fa6";
 import { BsBox } from "react-icons/bs";
 import { BsFillPencilFill } from "react-icons/bs";

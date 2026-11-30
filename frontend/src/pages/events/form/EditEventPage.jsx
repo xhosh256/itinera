@@ -1,8 +1,10 @@
 import {useNavigate, useParams} from "react-router-dom";
 import {useContext, useEffect, useState} from "react";
-import Input from "../components/Input.jsx";
-import AuthContext from "../context/AuthContext.jsx";
-import Select from "../components/Select.jsx";
+import Input from "../../../components/Input.jsx";
+import AuthContext from "../../../context/AuthContext.jsx";
+import Select from "../../../components/Select.jsx";
+import Header from "../../../components/Header.jsx";
+import './EditEventPage.css';
 
 const EditEventPage = () => {
 
@@ -68,21 +70,25 @@ const EditEventPage = () => {
     }
 
     return (
-        <div>
-            <form onSubmit={handleChange}>
-                <Input value={name} id="name" onChange={(e) => setName(e.target.value)}>Название</Input>
-                <Input value={capacity} id="capacity" type='number' onChange={(e) => setCapacity(e.target.value)}>Максимальное количество участников</Input>
-                <Select
-                    id="vsibility"
-                    value={visibility}
-                    options={[
-                        {label:'Публичный', value:'PUBLIC'},
-                        {label:'Приватный', value:'PRIVATE'}
-                    ]}
-                    onChange={(e) => setVisibility(e.target.value)}
-                >Видимость</Select>
-                <button>Изменить</button>
-            </form>
+        <div className="edit__event__page">
+            <Header/>
+            <div className="edit__event__layout">
+                <form className="edit__event__form" onSubmit={handleChange}>
+                    <Input value={name} id="name" onChange={(e) => setName(e.target.value)}>Название</Input>
+                    <Input value={capacity} id="capacity" type='number' onChange={(e) => setCapacity(e.target.value)}>Максимальное количество участников</Input>
+                    <Select
+                        id="vsibility"
+                        value={visibility}
+                        options={[
+                            {label:'Публичный', value:'PUBLIC'},
+                            {label:'Приватный', value:'PRIVATE'}
+                        ]}
+                        onChange={(e) => setVisibility(e.target.value)}
+                    >Видимость</Select>
+                    <button>Изменить</button>
+                </form>
+            </div>
+
         </div>
     )
 }

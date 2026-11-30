@@ -1,8 +1,8 @@
 import {Link, NavLink} from "react-router-dom";
-import Header from "../components/Header.jsx";
-import LoginPage from "./auth/LoginPage.jsx";
+import Header from "../../components/Header.jsx";
+import LoginPage from "../auth/LoginPage.jsx";
 import {useContext, useEffect, useState} from "react";
-import AuthContext from "../context/AuthContext.jsx";
+import AuthContext from "../../context/AuthContext.jsx";
 import './MyEventsPage.css';
 import {FaCalendarDay, FaUserGroup} from "react-icons/fa6";
 import { FaHeart } from "react-icons/fa6";
@@ -10,8 +10,8 @@ import { FaCalendarDays } from "react-icons/fa6";
 import { SlMagnifier } from "react-icons/sl";
 import { SlEnvolope } from "react-icons/sl";
 import { FaArrowRightLong } from "react-icons/fa6";
-import EventPreview from "../components/EventPreview.jsx";
-import Pagination from "../components/Pagination.jsx";
+import EventPreview from "../../components/EventPreview.jsx";
+import Pagination from "../../components/Pagination.jsx";
 
 const MyEventsPage = () => {
     const MS_PER_DAY = 1000 * 60 * 60 * 24;

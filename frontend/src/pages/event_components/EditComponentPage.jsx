@@ -1,7 +1,9 @@
 import {useNavigate, useParams} from "react-router-dom";
-import Input from "../components/Input.jsx";
+import Input from "../../components/Input.jsx";
 import {useContext, useEffect, useState} from "react";
-import AuthContext from "../context/AuthContext.jsx";
+import AuthContext from "../../context/AuthContext.jsx";
+import Header from "../../components/Header.jsx";
+import './EditComponentPage.css'
 
 const EditComponentPage = () => {
     const {eventId, componentId} = useParams();
@@ -67,36 +69,40 @@ const EditComponentPage = () => {
     }
 
     return (
-        <div>
-            <form onSubmit={handleEdit}>
-                <Input
-                    id="startTime"
-                    type="datetime-local"
-                    value={startTime}
-                    onChange={(e) => setStartTime(e.target.value)}
-                >Время начала</Input>
+        <div className="edit__component__page">
+            <Header/>
 
-                <Input
-                    id="endTime"
-                    type="datetime-local"
-                    value={endTime}
-                    onChange={(e) => setEndTime(e.target.value)}
-                >Время конца</Input>
+            <div className="edit__component__layout">
+                <form className="edit__component__form" onSubmit={handleEdit}>
+                    <Input
+                        id="startTime"
+                        type="datetime-local"
+                        value={startTime}
+                        onChange={(e) => setStartTime(e.target.value)}
+                    >Время начала</Input>
 
-                <Input
-                    id="description"
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                >Описание компонента</Input>
+                    <Input
+                        id="endTime"
+                        type="datetime-local"
+                        value={endTime}
+                        onChange={(e) => setEndTime(e.target.value)}
+                    >Время конца</Input>
 
-                <Input
-                    id="address"
-                    value={address}
-                    onChange={(e) => setAddress(e.target.value)}
-                >Адрес</Input>
+                    <Input
+                        id="description"
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                    >Описание компонента</Input>
 
-                <button type="submit">Изменить</button>
-            </form>
+                    <Input
+                        id="address"
+                        value={address}
+                        onChange={(e) => setAddress(e.target.value)}
+                    >Адрес</Input>
+
+                    <button type="submit">Изменить</button>
+                </form>
+            </div>
         </div>
     );
 }

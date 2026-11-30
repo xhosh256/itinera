@@ -3,6 +3,7 @@ import {useContext, useEffect, useState} from "react";
 import {useNavigate, useParams} from "react-router-dom";
 import AuthContext from "../context/AuthContext.jsx";
 import Input from "../components/Input.jsx";
+import './EditProfilePage.css'
 
 const EditProfilePage = () => {
 
@@ -76,48 +77,52 @@ const EditProfilePage = () => {
     }
 
     return (
-        <div>
+        <div className="edit__profile__page">
             <Header/>
 
-            <form onSubmit={handleEditProfile}>
-                <Input
-                    id="firstname"
-                    value={firstname}
-                    type="text"
-                    onChange={(e) => setFirstname(e.target.value)}
-                >
-                    Имя
-                </Input>
+            <div className="edit__profile__page__layout">
+                <form className="edit__profile__page__form" onSubmit={handleEditProfile}>
+                    <Input
+                        id="firstname"
+                        value={firstname}
+                        type="text"
+                        onChange={(e) => setFirstname(e.target.value)}
+                    >
+                        Имя
+                    </Input>
 
-                <Input
-                    id="lastname"
-                    value={lastname}
-                    type="text"
-                    onChange={(e) => setLastname(e.target.value)}
-                >
-                    Фамилия
-                </Input>
+                    <Input
+                        id="lastname"
+                        value={lastname}
+                        type="text"
+                        onChange={(e) => setLastname(e.target.value)}
+                    >
+                        Фамилия
+                    </Input>
 
-                <Input
-                    id="firstname"
-                    value={birthDate}
-                    type="date"
-                    onChange={(e) => setBirthDate(e.target.value)}
-                >
-                    День Рождения
-                </Input>
+                    <Input
+                        id="birthDate"
+                        value={birthDate}
+                        type="date"
+                        onChange={(e) => setBirthDate(e.target.value)}
+                    >
+                        День Рождения
+                    </Input>
 
-                <Input
-                    id="bio"
-                    value={bio}
-                    type="text"
-                    onChange={(e) => setBio(e.target.value)}
-                >
-                    О себе
-                </Input>
+                    <Input
+                        id="bio"
+                        value={bio}
+                        type="text"
+                        onChange={(e) => setBio(e.target.value)}
+                    >
+                        О себе
+                    </Input>
 
-                <button>Сохранить</button>
-            </form>
+                    <button>Сохранить</button>
+                </form>
+            </div>
+
+
         </div>
     )
 }

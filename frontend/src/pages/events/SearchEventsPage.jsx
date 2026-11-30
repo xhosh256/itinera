@@ -1,7 +1,7 @@
-import Header from "../components/Header.jsx";
+import Header from "../../components/Header.jsx";
 import {useContext, useEffect, useState} from "react";
-import EventPreview from "../components/EventPreview.jsx";
-import AuthContext from "../context/AuthContext.jsx";
+import EventPreview from "../../components/EventPreview.jsx";
+import AuthContext from "../../context/AuthContext.jsx";
 import {useSearchParams} from "react-router-dom";
 
 const SearchEventsPage = () => {

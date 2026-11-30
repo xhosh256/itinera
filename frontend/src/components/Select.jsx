@@ -1,3 +1,5 @@
+import './Select.css';
+
 const Select = (props) => {
 
     const {
@@ -10,15 +12,15 @@ const Select = (props) => {
 
     return (
         
-        <>
-            <label htmlFor="{id}">{children}</label>
+        <div className="select__object">
+            <label htmlFor={id}>{children}</label>
             
             <select id={id} value={value} onChange={onChange}>
                 {options.map(option => (
                     <option key={option.value} value={option.value}>{option.label}</option>
                 ))}
             </select>
-        </>
+        </div>
         
     )
 }

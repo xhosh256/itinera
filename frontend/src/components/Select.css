@@ -1,0 +1,17 @@
+
+
+.select__object {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.select__object > select {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 7px;
+    border: 1px solid #ccc;
+    box-shadow: inset 0 0 3px rgb(0 0 0 / 0.15);
+    cursor: pointer;
+}
