@@ -5,6 +5,7 @@ import LoginPage from "../pages/auth/LoginPage.jsx";
 import './InviteFriendsModalWindow.css';
 import { CgCloseR } from "react-icons/cg";
 import Divider from "./Divider.jsx";
+import {SlMagnifier} from "react-icons/sl";
 
 const InviteFriendsModalWindow = (props) => {
     const {
@@ -93,7 +94,7 @@ const InviteFriendsModalWindow = (props) => {
             throw new Error('Не удалось отправить некоторые приглашения');
         }
 
-        navigate(`/events/${eventId}`);
+        onClose();
     }
 
     if(!user) return <LoginPage/>
@@ -111,6 +112,7 @@ const InviteFriendsModalWindow = (props) => {
                 <Divider/>
 
                 <div className="invite__friends__modal__window__friends__search__bar">
+                    <SlMagnifier  style={{ color: "gray" }} size={15} />
                     <input type="text" placeholder="Поиск друзей по имени"/>
                 </div>
 
@@ -120,16 +122,24 @@ const InviteFriendsModalWindow = (props) => {
                             friends.map((friend, index) => (
                                 <>
                                     <div className="invite__friends__modal__window__select__friend" key={friend.id}>
-                                        <input
-                                            value={friend.userId}
-                                            type="checkbox"
-                                            onChange={handleSelect}
-                                            checked={selected.includes(friend.userId)}
-                                            id={friend.userId}
-                                        />
-                                        <label htmlFor={friend.userId}>{friend.firstname} {friend.lastname}</label>
+
+                                        <label htmlFor={friend.userId}>
+                                            <p>{friend.firstname} {friend.lastname}</p>
+                                            <input
+                                                className="invite__friends__modal__window__select__friend__checkbox"
+                                                value={friend.userId}
+                                                type="checkbox"
+                                                onChange={handleSelect}
+                                                checked={selected.includes(friend.userId)}
+                                                id={friend.userId}
+                                            />
+                                        </label>
                                     </div>
-                                    {index !== friends.length - 1 && <Divider/>}
+                                    {index !== friends.length - 1 && <div style={{
+                                        width: "100%",
+                                        height: "1px",
+                                        backgroundColor: "#E2E8F0"
+                                    }}></div>}
                                 </>
                             ))
                         ) : (<div>У вас нет друзей :(</div>)}
@@ -137,7 +147,11 @@ const InviteFriendsModalWindow = (props) => {
                         {hasMore && <button onClick={loadMoreFriends} className="invite__friends__modal__window__load_more_btn">Загрузить еще</button>}
                     </div>
 
-                    <button>Пригласить</button>
+                    <div className="invite__friends__modal__window__submit">
+                        <p style={{fontWeight:"bold"}}>Выбрано: {selected.length}</p>
+                        <button>Пригласить</button>
+                    </div>
+
                 </form>
             </div>
             </div>

@@ -25,14 +25,17 @@
 
 .invite__friends__modal__window__content {
     background: white;
-    padding: 10px 20px;
+    padding: 20px;
     position: relative;
     border-radius: 12px;
 
     min-width: 400px;
     max-width: 600px;
     width: 100%;
-    height: 600px;
+
+    min-height: 300px;
+    max-height: 640px;
+    height: 100%;
 
     box-sizing: border-box;
 
@@ -42,16 +45,24 @@
 
 .invite__friends__modal__window__friends__search__bar {
     width: 100%;
-    margin-bottom: 20px;
+    margin-bottom: 5px;
+    border: 1px solid var(--border);
+    box-shadow: 0 0 8px rgba(15, 23, 42, 0.04);
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    align-items: center;
+    padding: 5px 20px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    background: var(--blue-background);
 }
 
 .invite__friends__modal__window__friends__search__bar > input {
     width: 100%;
     padding: 5px 7px;
-    box-sizing: border-box;
-    border-radius: 4px;
-    border: 1px solid var(--border);
-    box-shadow: 0 0 8px rgba(15, 23, 42, 0.04);
+    border: none;
+    background: var(--blue-background);
 }
 
 .invite__friends__modal__window__friends__search__bar > input:focus {
@@ -118,15 +129,24 @@
     padding: 10px;
 }
 
+.invite__friends__modal__window__select__friend:has(input:checked) {
+    background: var(--violet-background);
+}
+
 .invite__friends__modal__window__select__friend > label,
-.invite__friends__modal__window__select__friend > input {
+.invite__friends__modal__window__select__friend__checkbox {
     cursor: pointer;
 }
 
 .invite__friends__modal__window__select__friend > label {
     font-size: 18px;
+    width: 100%;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
 }
-.invite__friends__modal__window__select__friend > input {
+
+.invite__friends__modal__window__select__friend__checkbox {
     transform: scale(1.5);
 }
 
@@ -147,4 +167,27 @@
 
 .invite__friends__modal__window__load_more_btn:hover {
     background: var(--violet-background);
+}
+
+.invite__friends__modal__window__submit {
+    display: flex;
+    flex-direction: row;
+    margin-top: 20px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.invite__friends__modal__window__submit > button {
+    font-size: 20px;
+    background: var(--primary);
+    color: white;
+    border-radius: 12px;
+    border: none;
+    padding: 5px 12px;
+    transition: 0.2s ease;
+    cursor: pointer;
+}
+
+.invite__friends__modal__window__submit > button:hover {
+    background: var(--primary-hover);
 }
