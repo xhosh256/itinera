@@ -117,7 +117,7 @@ const InviteFriendsModalWindow = (props) => {
                 </div>
 
                 <form className="invite__friends__modal__window__select__form" onSubmit={handleSubmit}>
-                    <div className="invite__friends__modal__window__select__form__item">
+                    <div className="invite__friends__modal__window__select__form__items">
                         {friends.length > 0 ? (
                             friends.map((friend, index) => (
                                 <>
