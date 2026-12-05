@@ -3,6 +3,7 @@ package cephei.dev.event_service.controller.api.v1;
 import cephei.dev.event_service.dto.*;
 import cephei.dev.event_service.entity.EventComponent;
 import cephei.dev.event_service.service.EventService;
+import feign.Param;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

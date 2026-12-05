@@ -1,9 +1,6 @@
 package cephei.dev.profile_service.mapper;
 
-import cephei.dev.profile_service.dto.FriendReadDto;
-import cephei.dev.profile_service.dto.ProfileCreateDto;
-import cephei.dev.profile_service.dto.ProfilePreviewReadDto;
-import cephei.dev.profile_service.dto.ProfileReadDto;
+import cephei.dev.profile_service.dto.*;
 import cephei.dev.profile_service.entity.Friendship;
 import cephei.dev.profile_service.entity.FriendshipStatus;
 import cephei.dev.profile_service.entity.Profile;
@@ -54,4 +51,6 @@ public interface ProfileMapper {
                 friend.getLastname()
         );
     };
+
+    InvitePreview toInvitePreview(Profile f, boolean isParticipant);
 }

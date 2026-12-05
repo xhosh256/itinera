@@ -40,7 +40,7 @@ const InviteFriendsModalWindow = (props) => {
         if(!user) return;
 
         const fetchFriends = async () => {
-            const response = await fetch(`http://localhost:8080/api/v1/friendships/friends/${user.id}`, {
+            const response = await fetch(`http://localhost:8080/api/v1/friendships/${eventId}/invite/${user.id}`, {
                 method: 'GET',
                 credentials: 'include',
                 headers: {
@@ -117,11 +117,11 @@ const InviteFriendsModalWindow = (props) => {
                 </div>
 
                 <form className="invite__friends__modal__window__select__form" onSubmit={handleSubmit}>
-                    <div className="invite__friends__modal__window__select__form__items">
+                    <div className="invite__friends__modal__window__select__form__item">
                         {friends.length > 0 ? (
                             friends.map((friend, index) => (
                                 <>
-                                    <div className="invite__friends__modal__window__select__friend" key={friend.id}>
+                                    <div className={`invite__friends__modal__window__select__friend ${friend.isParticipant && "already__participant"}`} key={friend.id}>
 
                                         <label htmlFor={friend.userId}>
                                             <p>{friend.firstname} {friend.lastname}</p>
@@ -132,6 +132,7 @@ const InviteFriendsModalWindow = (props) => {
                                                 onChange={handleSelect}
                                                 checked={selected.includes(friend.userId)}
                                                 id={friend.userId}
+                                                disabled={friend.isParticipant}
                                             />
                                         </label>
                                     </div>

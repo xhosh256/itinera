@@ -41,6 +41,4 @@ public class ProfileRestController {
     public ProfilePreviewReadDto search(@PathVariable String usernameOrId) {
         return profileService.search(usernameOrId);
     }
-
-
 }

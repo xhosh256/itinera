@@ -1,5 +1,6 @@
 package cephei.dev.profile_service.repository;
 
+import cephei.dev.profile_service.dto.InvitePreview;
 import cephei.dev.profile_service.entity.Friendship;
 import cephei.dev.profile_service.entity.FriendshipStatus;
 import cephei.dev.profile_service.entity.Profile;

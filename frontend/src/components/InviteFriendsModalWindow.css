@@ -150,6 +150,11 @@
     transform: scale(1.5);
 }
 
+.invite__friends__modal__window__select__friend.already__participant {
+    background: #E2E8F0;
+    color: var(--text-muted);
+}
+
 .invite__friends__modal__window__load_more_btn {
     font-size: 18px;
     color: var(--primary);

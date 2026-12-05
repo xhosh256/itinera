@@ -1,9 +1,8 @@
 package cephei.dev.profile_service.service;
 
+import cephei.dev.profile_service.client.EventClient;
 import cephei.dev.profile_service.client.UserClient;
-import cephei.dev.profile_service.dto.FriendReadDto;
-import cephei.dev.profile_service.dto.FriendshipReadDto;
-import cephei.dev.profile_service.dto.UserResponse;
+import cephei.dev.profile_service.dto.*;
 import cephei.dev.profile_service.entity.Friendship;
 import cephei.dev.profile_service.entity.FriendshipStatus;
 import cephei.dev.profile_service.entity.Profile;
@@ -34,6 +33,7 @@ public class FriendshipService {
     private final FriendshipRepository friendshipRepository;
     private final FriendshipMapper friendshipMapper;
     private final ProfileMapper profileMapper;
+    private final EventClient eventClient;
 
     @Transactional
     public void sendRequest(String username, Integer friendId) {
@@ -168,5 +168,12 @@ public class FriendshipService {
 
         Friendship friendship = maybeFriendship.get();
         friendshipRepository.delete(friendship);
+    }
+
+    public Page<InvitePreview> friendsToInvite(Integer userId, Long eventId, String name, Pageable pageable) {
+        EventResponse event = eventClient.findById(eventId);
+
+        Page<Profile> friends = profileRepository.findFriendsToInvite(userId, name, pageable);
+        return friends.map(f -> profileMapper.toInvitePreview(f, event.participantIds().contains(f.getUserId())));
     }
 }

@@ -2,6 +2,7 @@ package cephei.dev.profile_service.api.v1;
 
 import cephei.dev.profile_service.dto.FriendReadDto;
 import cephei.dev.profile_service.dto.FriendshipReadDto;
+import cephei.dev.profile_service.dto.InvitePreview;
 import cephei.dev.profile_service.service.FriendshipService;
 import jakarta.ws.rs.Path;
 import lombok.RequiredArgsConstructor;
@@ -57,5 +58,15 @@ public class FriendshipRestController {
             @AuthenticationPrincipal String username
     ) {
         friendshipService.removeFriend(userId, username);
+    }
+
+    @GetMapping("/{eventId}/invite/{userId}")
+    public Page<InvitePreview> friendsToInvite(
+            @PathVariable Integer userId,
+            @PathVariable Long eventId,
+            @RequestParam(defaultValue = "") String name,
+            @PageableDefault(size = 5) Pageable pageable
+    ) {
+        return friendshipService.friendsToInvite(userId, eventId, name, pageable);
     }
 }
