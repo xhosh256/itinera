@@ -235,6 +235,27 @@ const ProfilePage = () => {
         return <h1>Загрузка...</h1>
     }
 
+    const handleRemoveFriend = async () => {
+        const response = await fetch(`http://localhost:8080/api/v1/friendships/${userId}`, {
+            method: "DELETE",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json",
+            }
+        });
+
+        if(response.status === 401) {
+            setUser(null);
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(response.statusText);
+        }
+
+        navigate(`/profile/${user.id}`);
+    }
+
     const handleSendFriendRequest = async () => {
         const response = await fetch(`http://localhost:8080/api/v1/friendships/${userId}`, {
             method: "POST",
@@ -254,8 +275,14 @@ const ProfilePage = () => {
         }
 
         setFriendRequestPending(true);
+        setMyProfile(prev => ({
+            ...prev,
+            pendingFriendIds: [...prev.pendingFriendIds, profile.id]
+        }));
     }
 
+    console.log(myProfile);
+    console.log(profile);
     return (
         <div className="profile-page">
             <Header />
@@ -268,13 +295,34 @@ const ProfilePage = () => {
                             <p className="username">@{profile.username}</p>
                         </div>
 
-                        {(myProfile && user) && (Number(userId) !== user.id
-                                && !myProfile.friendIds.includes(profile.id))
-                            && <button className="send__friend__request__button" onClick={handleSendFriendRequest}>
+                        {myProfile && user &&
+                            Number(userId) !== user.id &&
+                            !myProfile.friendIds.includes(profile.id) &&
+                            !myProfile.pendingFriendIds.includes(profile.id) &&
+                            <button
+                                className="send__friend__request__button"
+                                onClick={handleSendFriendRequest}
+                            >
                                 + Добавить в друзья
-                        </button>}
+                            </button>
+                        }
 
-                        {friendRequestPending && <p>Запрос отправлен</p>}
+                        {myProfile && user &&
+                            Number(userId) !== user.id &&
+                            !myProfile.friendIds.includes(profile.id) &&
+                            myProfile.pendingFriendIds.includes(profile.id) &&
+                            <p>Запрос отправлен</p>
+                        }
+
+                        {myProfile && user &&
+                            Number(userId) !== user.id &&
+                            myProfile.friendIds.includes(profile.id) &&
+                        <button
+                            className="remove__friend__button"
+                            onClick={handleRemoveFriend}
+                        >
+                            Удалить из друзей
+                        </button>}
 
                         {(Number(userId) === user.id) && (
                             <button className="logout-btn" onClick={handleLogout}>

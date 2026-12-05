@@ -39,4 +39,12 @@ public interface FriendshipRepository extends JpaRepository<Friendship, Long> {
         and f.status = 'ACCEPTED'
     """)
     Page<Friendship> findAllFriends(Integer userId, Pageable pageable);
+
+    @Query("""
+        select f from Friendship f
+            where f.status = :friendshipStatus and f.user.id = :id
+    """)
+    List<Friendship> findMyRequested(FriendshipStatus friendshipStatus, Integer id);
+
+    Integer user(Profile user);
 }

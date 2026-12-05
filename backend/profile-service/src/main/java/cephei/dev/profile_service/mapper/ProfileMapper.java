@@ -20,7 +20,7 @@ import java.util.*;
 public interface ProfileMapper {
 
     @Mapping(target = "friendIds", ignore = true)
-    default ProfileReadDto toReadDto(Profile profile, String username, Set<Integer> friendIds) {
+    default ProfileReadDto toReadDto(Profile profile, String username, Set<Integer> friendIds, Set<Integer> pendingFriendIds) {
         return new ProfileReadDto(
                 profile.getId(),
                 profile.getUserId(),
@@ -29,7 +29,8 @@ public interface ProfileMapper {
                 profile.getLastname(),
                 profile.getBirthDate(),
                 profile.getBio(),
-                friendIds
+                friendIds,
+                pendingFriendIds
         );
     }
 

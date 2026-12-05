@@ -3,6 +3,7 @@ package cephei.dev.profile_service.api.v1;
 import cephei.dev.profile_service.dto.FriendReadDto;
 import cephei.dev.profile_service.dto.FriendshipReadDto;
 import cephei.dev.profile_service.service.FriendshipService;
+import jakarta.ws.rs.Path;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -48,5 +49,13 @@ public class FriendshipRestController {
     public Page<FriendReadDto> findAllFriends(@PathVariable Integer userId,
                                               @PageableDefault(size = 5, page = 0) Pageable pageable) {
         return friendshipService.findAllFriends(userId, pageable);
+    }
+
+    @DeleteMapping("/{userId}")
+    public void removeFriend(
+            @PathVariable Integer userId,
+            @AuthenticationPrincipal String username
+    ) {
+        friendshipService.removeFriend(userId, username);
     }
 }

@@ -18,6 +18,7 @@ public record ProfileReadDto
                 String lastname,
                 LocalDate birthDate,
                 String bio,
-                Set<Integer> friendIds
+                Set<Integer> friendIds,
+                Set<Integer> pendingFriendIds
         ){
 }

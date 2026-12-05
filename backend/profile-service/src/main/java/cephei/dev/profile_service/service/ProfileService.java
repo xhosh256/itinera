@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -43,15 +44,18 @@ public class ProfileService {
             friendIds.add(friendProfile.getId());
         }
 
+        Set<Integer> pendingIds = friendshipRepository.findMyRequested(FriendshipStatus.PENDING, profile.getId())
+                .stream().map(f -> f.getFriend().getId()).collect(Collectors.toSet());
+
         UserResponse user = userClient.findById(userId);
-        return profileMapper.toReadDto(profile, user.username(), friendIds);
+        return profileMapper.toReadDto(profile, user.username(), friendIds, pendingIds);
     }
 
     @Transactional
     public ProfileReadDto create(ProfileCreateDto profileCreateDto) {
         Profile profile = profileMapper.toEntity(profileCreateDto);
         profile.setUserId(profileCreateDto.userId());
-        return profileMapper.toReadDto(profileRepository.save(profile), null, null);
+        return profileMapper.toReadDto(profileRepository.save(profile), null, null, null);
     }
 
     @Transactional
@@ -84,13 +88,6 @@ public class ProfileService {
 
         Profile profile = profileRepository.findByUserId(user.id())
                 .orElseThrow(() -> new ProfileNotFoundException("Profile not found"));
-
-//        ProfilePreviewReadDto base = profileMapper.toPreview(profile);
-//        return new ProfilePreviewReadDto(
-//                user.username(),
-//                base.firstname(),
-//                base.lastname()
-//        );
 
         return profileMapper.toPreview(profile, user.username());
     }

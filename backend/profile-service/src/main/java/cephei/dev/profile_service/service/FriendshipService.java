@@ -94,8 +94,8 @@ public class FriendshipService {
 
             return FriendshipReadDto.builder()
                     .id(base.id())
-                    .user(profileMapper.toReadDto(friendship.getUser(), null, null))
-                    .friend(profileMapper.toReadDto(friendship.getFriend(), null, null))
+                    .user(profileMapper.toReadDto(friendship.getUser(), null, null, null))
+                    .friend(profileMapper.toReadDto(friendship.getFriend(), null, null, null))
                     .status(base.status())
                     .build();
         }).toList();
@@ -150,5 +150,23 @@ public class FriendshipService {
 //                    .lastname(base.lastname())
 //                    .build();
         });
+    }
+
+    @Transactional
+    public void removeFriend(Integer userId, String username) {
+        UserResponse userResponse = userClient.findByUsername(username);
+
+        if(userId.equals(userResponse.id())) {
+            throw new IllegalArgumentException("Self removing");
+        }
+
+        Optional<Friendship> maybeFriendship = friendshipRepository.findFriendshipByFriendIds(userId, userResponse.id());
+
+        if(maybeFriendship.isEmpty()) {
+            throw new FriendshipNotFound("Friendship not found");
+        }
+
+        Friendship friendship = maybeFriendship.get();
+        friendshipRepository.delete(friendship);
     }
 }

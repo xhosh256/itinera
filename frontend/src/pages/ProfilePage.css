@@ -311,10 +311,11 @@
     border: none;
     border-radius: 12px;
     transition: 0.2s;
+    cursor: pointer;
+
 }
 .logout-btn:hover {
     background: var(--danger-hover);
-    cursor: pointer;
 }
 
 .logout-btn p {
@@ -341,6 +342,25 @@
     cursor: pointer;
     color: var(--success-text);
     transition: 0.2s ease;
+}
+
+.remove__friend__button {
+    margin-top: 10px;
+    width: 100%;
+    padding: 10px;
+    gap: 8px;
+    background: var(--danger-primary);
+    border: none;
+    border-radius: 12px;
+    transition: 0.2s;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--danger-text);
+    cursor: pointer;
+}
+
+.remove__friend__button:hover {
+    background: var(--danger-hover);
 }
 
 .send__friend__request__button:hover {
