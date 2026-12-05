@@ -25,7 +25,6 @@ const ProfilePage = () => {
     const [searchUserId, setSearchUserId] = useState(null);
     const [searchUserProfile, setSearchUserProfile] = useState(null);
     const [tryFetch, setTryFetch] = useState(false);
-    const [friendRequestPending, setFriendRequestPending] = useState(false);
 
     const [myProfile, setMyProfile] = useState(null);
 
@@ -253,7 +252,11 @@ const ProfilePage = () => {
             throw new Error(response.statusText);
         }
 
-        navigate(`/profile/${user.id}`);
+        setMyProfile(prev => ({
+            ...prev,
+            friendIds: prev.friendIds.filter(id => id !== profile.id)
+        }));
+        setTotalFriends(prev => prev-1)
     }
 
     const handleSendFriendRequest = async () => {
@@ -274,15 +277,12 @@ const ProfilePage = () => {
             throw new Error(response.statusText);
         }
 
-        setFriendRequestPending(true);
         setMyProfile(prev => ({
             ...prev,
             pendingFriendIds: [...prev.pendingFriendIds, profile.id]
         }));
     }
 
-    console.log(myProfile);
-    console.log(profile);
     return (
         <div className="profile-page">
             <Header />
