@@ -21,6 +21,8 @@ const ProfilePage = () => {
 
     const navigate = useNavigate();
 
+    const [dashboard, setDashboard] = useState(null);
+
     const {userId} = useParams();
     const [searchUserId, setSearchUserId] = useState(null);
     const [searchUserProfile, setSearchUserProfile] = useState(null);
@@ -38,6 +40,34 @@ const ProfilePage = () => {
 
     const [eventsPage, setEventsPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
+
+    useEffect(() => {
+        if(!(user && (user.id === Number(userId)))) return;
+
+        const fetchDashboard = async () => {
+            const response = await fetch("http://localhost:8080/api/v1/profiles/stats/dashboard", {
+                method: "GET",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            });
+
+            if(response.status === 401) {
+                setUser(null);
+                return;
+            }
+
+            if(!response.ok) {
+                throw Error(response.statusText);
+            }
+
+            const data = await response.json();
+            setDashboard(data);
+        }
+
+        fetchDashboard();
+    }, [user, userId])
 
     const loadMoreFriends = async () => {
         if(!hasMore) return;
@@ -283,6 +313,7 @@ const ProfilePage = () => {
         }));
     }
 
+
     return (
         <div className="profile-page">
             <Header />
@@ -367,8 +398,11 @@ const ProfilePage = () => {
                             </div>
 
 
-                            {(Number(userId) === user.id) &&
-                                <Link className="friend__requests" to={`/friends/requests`}>Заявки в друзья</Link>}
+                            {Number(userId) === user.id && dashboard &&
+                                <Link className="friend__requests" to={`/friends/requests`}>
+                                    <p style={{color: "var(--text-muted)"}}>Заявки в друзья</p>
+                                    <p style={{background: "#f3f3f3", padding: "4px 8px", borderRadius: "6px", fontSize: "16px", lineHeight: 1}}>{dashboard.friendRequestsCount}</p>
+                                </Link>}
 
                             <div className="friend__list">
                                 {myFriends.map((friend, index) => (

@@ -111,7 +111,9 @@
 
 .friend__requests {
     text-decoration: none;
-    color: var(--text-muted);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
 }
 
 .friend__list {

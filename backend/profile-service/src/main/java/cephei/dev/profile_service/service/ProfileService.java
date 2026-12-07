@@ -91,4 +91,12 @@ public class ProfileService {
 
         return profileMapper.toPreview(profile, user.username());
     }
+
+    public ProfileStats getDashboardStats(String username) {
+        UserResponse userResponse = userClient.findByUsername(username);
+        Long friendRequestsCount = friendshipRepository.getFriendRequestsCount(userResponse.id());
+        return new ProfileStats(
+                friendRequestsCount
+        );
+    }
 }

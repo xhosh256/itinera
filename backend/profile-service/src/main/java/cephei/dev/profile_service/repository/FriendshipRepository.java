@@ -49,4 +49,10 @@ public interface FriendshipRepository extends JpaRepository<Friendship, Long> {
     List<Friendship> findMyRequested(FriendshipStatus friendshipStatus, Integer id);
 
     Integer user(Profile user);
+
+    @Query("""
+        select count(*) from Friendship f
+        where f.friend.userId = :id and f.status = 'PENDING'
+    """)
+    Long getFriendRequestsCount(Integer id);
 }
