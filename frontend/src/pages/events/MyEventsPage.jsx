@@ -277,9 +277,8 @@ const MyEventsPage = () => {
                                             />))}
                                     </div>
                                 ) : (
-                                    <div>
-                                        <h1>Создайте свое первое событие прямо сейчас!</h1>
-                                        <Link to="/events/create">Создать Событие</Link>
+                                    <div className="my__events__empty__result">
+                                        <p>Ничего не нашлось</p>
                                     </div>
                                 )}
 
