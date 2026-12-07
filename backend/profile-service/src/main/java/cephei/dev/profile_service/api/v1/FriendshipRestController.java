@@ -29,9 +29,9 @@ public class FriendshipRestController {
         return ResponseEntity.status(HttpStatus.OK).build();
     }
 
-    @GetMapping("/requests/{myId}")
-    public List<FriendshipReadDto> getAllRequests(@PathVariable Integer myId) {
-        return friendshipService.getAllRequests(myId);
+    @GetMapping("/requests")
+    public Page<FriendshipReadDto> getAllRequests(@AuthenticationPrincipal String username, @PageableDefault(size = 5) Pageable pageable) {
+        return friendshipService.getAllRequests(username, pageable);
     }
 
     @PostMapping("/requests/accept/{friendshipId}")

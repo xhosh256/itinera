@@ -120,24 +120,22 @@
 
 .events__invite__buttons > button:first-child {
     border: none;
-    /*border: 1px solid var(--success-text);*/
-    background: var(--success-primary);
-    color: var(--success-text);
+    background: var(--primary);
+    color: white;
 }
 
 .events__invite__buttons > button:first-child:hover {
-    background: var(--success-hover);
+    background: var(--primary-hover);
 }
 
 .events__invite__buttons > button:last-child {
-    border: none;
-    /*border: 1px solid var(--danger-text);*/
-    background: var(--danger-primary);
-    color: var(--danger-text);
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    background: none;
 }
 
 .events__invite__buttons > button:last-child:hover {
-    background: var(--danger-hover);
+    background: var(--violet-background);
 }
 
 .events__invite__page__outcoming__items {
@@ -204,14 +202,14 @@
     align-self: end;
     padding: 7px 10px;
     font-weight: bold;
-    border: none;
-    background: var(--danger-primary);
-    color: var(--danger-text);
+    border: 1px solid var(--primary);
+    background: white;
+    color: var(--primary);
     border-radius: 12px;
     transition: 0.2s ease;
 }
 
 .events__invite__outcoming > button:hover {
-    background: var(--danger-hover);
+    background: var(--violet-background);
     cursor: pointer;
 }

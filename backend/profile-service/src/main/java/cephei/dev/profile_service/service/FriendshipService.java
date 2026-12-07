@@ -82,23 +82,23 @@ public class FriendshipService {
         }
     }
 
-    @PreAuthorize(
-        "@friendshipAuthorization.doesRequestBelongsToMe(#myId, authentication.name)"
-    )
-    public List<FriendshipReadDto> getAllRequests(Integer myId) {
-        List<Friendship> requests = friendshipRepository
-                .findAllFriendRequests(myId, FriendshipStatus.PENDING);
+    public Page<FriendshipReadDto> getAllRequests(String username, Pageable pageable) {
+        UserResponse userResponse = userClient.findByUsername(username);
 
-        return requests.stream().map((friendship) -> {
+        Page<Friendship> requests = friendshipRepository
+                .findAllFriendRequests(userResponse.id(), FriendshipStatus.PENDING, pageable);
+
+        return requests.map((friendship) -> {
             FriendshipReadDto base = friendshipMapper.toReadDto(friendship);
+            UserResponse user = userClient.findById(friendship.getUser().getUserId());
 
             return FriendshipReadDto.builder()
                     .id(base.id())
-                    .user(profileMapper.toReadDto(friendship.getUser(), null, null, null))
+                    .user(profileMapper.toReadDto(friendship.getUser(), user.username(), null, null))
                     .friend(profileMapper.toReadDto(friendship.getFriend(), null, null, null))
                     .status(base.status())
                     .build();
-        }).toList();
+        });
     }
 
     @Transactional
