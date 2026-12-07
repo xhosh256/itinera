@@ -1,9 +1,9 @@
-import Header from "../components/Header.jsx";
+import Header from "../../../components/Header.jsx";
 import {useContext, useEffect, useState} from "react";
-import AuthContext from "../context/AuthContext.jsx";
+import AuthContext from "../../../context/AuthContext.jsx";
 import './EventInvitesPage.css'
 import {NavLink} from "react-router-dom";
-import Pagination from "../components/Pagination.jsx";
+import Pagination from "../../../components/Pagination.jsx";
 
 const EventInvitesPage = () => {
 

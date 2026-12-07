@@ -1,9 +1,9 @@
 import { Routes, Route, Link } from 'react-router-dom'
-import About from "./pages/About.jsx";
+import About from "./pages/explore/About.jsx";
 import MainPage from "./pages/MainPage.jsx";
 import LoginPage from "./pages/auth/LoginPage.jsx";
 import RegisterPage from "./pages/auth/RegisterPage.jsx";
-import ExplorePage from "./pages/ExplorePage.jsx";
+import ExplorePage from "./pages/explore/ExplorePage.jsx";
 import MyEventsPage from "./pages/events/MyEventsPage.jsx";
 import CreateEventPage from "./pages/events/form/CreateEventPage.jsx";
 import ManageEventPage from "./pages/events/ManageEventPage.jsx";
@@ -11,10 +11,10 @@ import CreateComponentPage from "./pages/event_components/CreateComponentPage.js
 import EditEventPage from "./pages/events/form/EditEventPage.jsx";
 import EditComponentPage from "./pages/event_components/EditComponentPage.jsx";
 import SearchEventsPage from "./pages/events/SearchEventsPage.jsx";
-import ProfilePage from "./pages/ProfilePage.jsx";
-import FriendRequestsPage from "./pages/FriendRequestsPage.jsx";
-import EventInvitesPage from "./pages/EventInvitesPage.jsx";
-import EditProfilePage from "./pages/EditProfilePage.jsx";
+import ProfilePage from "./pages/user/profile/ProfilePage.jsx";
+import FriendRequestsPage from "./pages/user/friendships/FriendRequestsPage.jsx";
+import EventInvitesPage from "./pages/events/invitations/EventInvitesPage.jsx";
+import EditProfilePage from "./pages/user/profile/EditProfilePage.jsx";
 
 function App() {
       return (

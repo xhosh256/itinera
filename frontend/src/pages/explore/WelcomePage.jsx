@@ -1,8 +1,8 @@
 import {Link} from "react-router-dom";
-import Header from "../components/Header.jsx";
+import Header from "../../components/Header.jsx";
 import './WelcomePage.css'
-import ItineraStamp from "../components/ItineraStamp.jsx";
-import ImgMainPage from "../assets/images/main/main-page.avif";
+import ItineraStamp from "../../components/ItineraStamp.jsx";
+import ImgMainPage from "../../assets/images/main/main-page.avif";
 
 const WelcomePage = () => {
     return (

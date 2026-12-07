@@ -1,6 +1,6 @@
 import Header from "../components/Header.jsx";
-import WelcomePage from "./WelcomePage.jsx";
-import ExplorePage from "./ExplorePage.jsx";
+import WelcomePage from "./explore/WelcomePage.jsx";
+import ExplorePage from "./explore/ExplorePage.jsx";
 import {useContext} from "react";
 import AuthContext from "../context/AuthContext.jsx";
 

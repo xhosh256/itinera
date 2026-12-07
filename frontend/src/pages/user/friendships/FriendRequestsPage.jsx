@@ -1,9 +1,9 @@
-import Header from "../components/Header.jsx";
+import Header from "../../../components/Header.jsx";
 import {useContext, useEffect, useState} from "react";
-import AuthContext from "../context/AuthContext.jsx";
-import LoginPage from "./auth/LoginPage.jsx";
+import AuthContext from "../../../context/AuthContext.jsx";
+import LoginPage from "../../auth/LoginPage.jsx";
 import './FriendRequestsPage.css';
-import Pagination from "../components/Pagination.jsx";
+import Pagination from "../../../components/Pagination.jsx";
 
 const FriendRequestsPage = () => {
 

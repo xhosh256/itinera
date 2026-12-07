@@ -1,19 +1,19 @@
 import {useContext, useEffect, useState} from "react";
-import AuthContext from "../context/AuthContext.jsx";
+import AuthContext from "../../../context/AuthContext.jsx";
 import {Link, Navigate, useNavigate, useParams} from "react-router-dom";
-import Header from "../components/Header.jsx";
+import Header from "../../../components/Header.jsx";
 import './ProfilePage.css'
-import LoginPage from "./auth/LoginPage.jsx";
-import EventPreview from "../components/EventPreview.jsx";
-import Divider from "../components/Divider.jsx";
+import LoginPage from "../../auth/LoginPage.jsx";
+import EventPreview from "../../../components/EventPreview.jsx";
+import Divider from "../../../components/Divider.jsx";
 import {
     FaUser,
     FaArrowRightFromBracket,
     FaMagnifyingGlass
 } from 'react-icons/fa6';
-import ItineraStamp from "../components/ItineraStamp.jsx";
-import Pagination from "../components/Pagination.jsx";
-import ErrorStamp from "../components/ErrorStamp.jsx";
+import ItineraStamp from "../../../components/ItineraStamp.jsx";
+import Pagination from "../../../components/Pagination.jsx";
+import ErrorStamp from "../../../components/ErrorStamp.jsx";
 
 const ProfilePage = () => {
 

@@ -1,10 +1,10 @@
-import Header from "../components/Header.jsx";
+import Header from "../../components/Header.jsx";
 import {Link} from "react-router-dom";
-import EventPreview from "../components/EventPreview.jsx";
+import EventPreview from "../../components/EventPreview.jsx";
 import {useContext, useEffect, useState} from "react";
-import AuthContext from "../context/AuthContext.jsx";
+import AuthContext from "../../context/AuthContext.jsx";
 import './ExplorePage.css';
-import ItineraStamp from "../components/ItineraStamp.jsx";
+import ItineraStamp from "../../components/ItineraStamp.jsx";
 
 const ExplorePage = () => {
 

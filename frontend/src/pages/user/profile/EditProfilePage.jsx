@@ -1,8 +1,8 @@
-import Header from "../components/Header.jsx";
+import Header from "../../../components/Header.jsx";
 import {useContext, useEffect, useState} from "react";
 import {useNavigate, useParams} from "react-router-dom";
-import AuthContext from "../context/AuthContext.jsx";
-import Input from "../components/Input.jsx";
+import AuthContext from "../../../context/AuthContext.jsx";
+import Input from "../../../components/Input.jsx";
 import './EditProfilePage.css'
 
 const EditProfilePage = () => {

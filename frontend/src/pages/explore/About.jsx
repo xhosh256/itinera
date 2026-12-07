@@ -1,15 +1,15 @@
-import Header from "../components/Header.jsx";
+import Header from "../../components/Header.jsx";
 import './About.css'
 import {Link} from "react-router-dom";
 import { FaArrowRightLong } from "react-icons/fa6";
-import ItineraStamp from "../components/ItineraStamp.jsx";
-import ImgAbout from "../assets/images/about/about-itinera-pic.avif";
-import ImgMission from "../assets/images/about/itinera-mission-pic.avif";
-import ImgOpp1 from "../assets/images/about/our-opportunities-1.avif";
-import ImgOpp2 from "../assets/images/about/our-opportunities-2.avif";
-import ImgOpp3 from "../assets/images/about/our-opportunities-3.avif";
-import ImgOpp4 from "../assets/images/about/our-opportunities-4.avif";
-import Divider from "../components/Divider.jsx";
+import ItineraStamp from "../../components/ItineraStamp.jsx";
+import ImgAbout from "../../assets/images/about/about-itinera-pic.avif";
+import ImgMission from "../../assets/images/about/itinera-mission-pic.avif";
+import ImgOpp1 from "../../assets/images/about/our-opportunities-1.avif";
+import ImgOpp2 from "../../assets/images/about/our-opportunities-2.avif";
+import ImgOpp3 from "../../assets/images/about/our-opportunities-3.avif";
+import ImgOpp4 from "../../assets/images/about/our-opportunities-4.avif";
+import Divider from "../../components/Divider.jsx";
 
 const About = () => {
 
