@@ -20,8 +20,10 @@ const SearchEventsPage = () => {
 
     const [isOpen, setIsOpen] = useState(false);
 
-    const [filterDate, setFilterDate] = useState(new Date());
+    const [filterDate, setFilterDate] = useState(null);
     const [minParticipants, setMinParticipants] = useState(1);
+    const [filterAddress, setFilterAddress] = useState(null);
+    const [filterSort, setFilterSort] = useState(null);
 
 
     useEffect(() => {
@@ -51,6 +53,12 @@ const SearchEventsPage = () => {
         fetchEvents();
     }, [name, setUser, page]);
 
+    const handleSubmitFilter = (e) => {
+        e.preventDefault();
+
+
+    }
+
     return (
         <div className="search__events__page">
             <Header />
@@ -66,7 +74,10 @@ const SearchEventsPage = () => {
                             <form className="search__events__filter__dropdown__form">
                                 <label htmlFor="filter-date">
                                     <span>Дата проведения</span>
-                                    <input id="filter-date" type="date"/>
+                                    <input
+                                        id="filter-date"
+                                        type="date"
+                                        onChange={(e) => setFilterDate(new Date(e.target.value))}/>
                                 </label>
 
                                 <label htmlFor="filter-participants">
@@ -83,7 +94,11 @@ const SearchEventsPage = () => {
 
                                 <label htmlFor="filter-address">
                                     <span>Место проведения</span>
-                                    <input id="filter-address" type="text" placeholder="Адрес, город или район"/>
+                                    <input
+                                        id="filter-address"
+                                        type="text"
+                                        placeholder="Адрес, город или район"
+                                        onChange={(e) => setFilterAddress(e.target.value)}/>
                                 </label>
 
                                 <div>
@@ -91,19 +106,23 @@ const SearchEventsPage = () => {
 
                                     <div className="sort-selector">
                                         <label htmlFor="new">
-                                            <input type="radio" name="sort" id="new"/>
+                                            <input
+                                                type="radio"
+                                                name="sort"
+                                                id="new"
+                                                onClick={(e) => setFilterSort(e.target.id)}/>
                                             Сначала новые
                                         </label>
 
                                         <label htmlFor="near">
-                                            <input type="radio" name="sort" id="near"/>
+                                            <input type="radio" name="sort" id="near" onClick={(e) => setFilterSort(e.target.id)}/>
                                             Скоро начнутся
                                         </label>
                                     </div>
 
                                 </div>
 
-                                <button>Найти</button>
+                                <button onClick={handleSubmitFilter}>Найти</button>
                             </form>
                         </div>
 
