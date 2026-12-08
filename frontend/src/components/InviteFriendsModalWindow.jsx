@@ -20,10 +20,12 @@ const InviteFriendsModalWindow = (props) => {
     const [hasMore, setHasMore] = useState(false);
     const [selected, setSelected] = useState([]);
 
-    const loadMoreFriends = async () => {
+    const [searchQuery, setSearchQuery] = useState("");
+
+    const loadMoreFriends = async (name) => {
         if(!hasMore || !user) return;
 
-        const response = await fetch(`http://localhost:8080/api/v1/friendships/friends/${user.id}?page=${Math.floor(friends.length / 5)}`, {
+        const response = await fetch(`http://localhost:8080/api/v1/friendships/${eventId}/invite/${user.id}?page=${Math.floor(friends.length / 5)}&name=${name}`, {
             method: "GET",
             credentials: "include",
             headers: {
@@ -40,7 +42,7 @@ const InviteFriendsModalWindow = (props) => {
         if(!user) return;
 
         const fetchFriends = async () => {
-            const response = await fetch(`http://localhost:8080/api/v1/friendships/${eventId}/invite/${user.id}`, {
+            const response = await fetch(`http://localhost:8080/api/v1/friendships/${eventId}/invite/${user.id}?name=${searchQuery}`, {
                 method: 'GET',
                 credentials: 'include',
                 headers: {
@@ -63,7 +65,7 @@ const InviteFriendsModalWindow = (props) => {
         }
 
         fetchFriends();
-    }, [user]);
+    }, [user, searchQuery]);
 
     const handleSelect = (e) => {
         const value = Number(e.target.value);
@@ -113,15 +115,15 @@ const InviteFriendsModalWindow = (props) => {
 
                 <div className="invite__friends__modal__window__friends__search__bar">
                     <SlMagnifier  style={{ color: "gray" }} size={15} />
-                    <input type="text" placeholder="Поиск друзей по имени"/>
+                    <input type="text" placeholder="Поиск друзей по имени" onChange={(e) => {setSearchQuery(e.target.value)}} />
                 </div>
 
                 <form className="invite__friends__modal__window__select__form" onSubmit={handleSubmit}>
                     <div className="invite__friends__modal__window__select__form__items">
                         {friends.length > 0 ? (
                             friends.map((friend, index) => (
-                                <>
-                                    <div className={`invite__friends__modal__window__select__friend ${friend.isParticipant && "already__participant"}`} key={friend.id}>
+                                <div key={friend.userId}>
+                                    <div className={`invite__friends__modal__window__select__friend ${friend.isParticipant && "already__participant"}`}>
 
                                         <label htmlFor={friend.userId}>
                                             <p>{friend.firstname} {friend.lastname}</p>
@@ -136,16 +138,16 @@ const InviteFriendsModalWindow = (props) => {
                                             />
                                         </label>
                                     </div>
-                                    {index !== friends.length - 1 && <div style={{
+                                    {index !== friends.length - 1 && <div key={index} style={{
                                         width: "100%",
                                         height: "1px",
                                         backgroundColor: "#E2E8F0"
                                     }}></div>}
-                                </>
+                                </div>
                             ))
-                        ) : (<div>У вас нет друзей :(</div>)}
+                        ) : (searchQuery === "") ? (<div>У вас нет друзей</div>) : (<div>По запросу "{searchQuery}" ничего не найдено</div>)}
 
-                        {hasMore && <button onClick={loadMoreFriends} className="invite__friends__modal__window__load_more_btn">Загрузить еще</button>}
+                        {hasMore && <button type="button" onClick={() => loadMoreFriends(searchQuery)} className="invite__friends__modal__window__load_more_btn">Загрузить еще</button>}
                     </div>
 
                     <div className="invite__friends__modal__window__submit">

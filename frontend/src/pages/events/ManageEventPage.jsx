@@ -212,7 +212,7 @@ const ManageEventPage = () => {
                             </div>
                             <div className="manage__event__sidebar__participants__items">
                                 {event.participantPreviews.map((profile) => (
-                                    <div className="manage__event__sidebar__participants__item">
+                                    <div className="manage__event__sidebar__participants__item" key={profile.userId}>
                                         <Link
                                             className="manage__event__sidebar__participants__item__link"
                                             to={`/profile/${profile.userId}`}
