@@ -208,11 +208,12 @@
     padding: 10px;
     transition: 0.2s;
     border-radius: 12px;
+    cursor: pointer;
 }
 
 .user__searchbar button:hover {
     background: var(--primary-hover);
-    cursor: pointer;
+
 }
 
 .found__profile {

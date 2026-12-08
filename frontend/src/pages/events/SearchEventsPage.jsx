@@ -70,7 +70,7 @@ const SearchEventsPage = () => {
                                 </label>
 
                                 <label htmlFor="filter-participants">
-                                    <span>Минимально участников {minParticipants}</span>
+                                    <span style={{display: "flex", justifyContent: "space-between"}}>Минимально участников <span style={{fontWeight:"bold"}}>{minParticipants}</span></span>
 
                                     <input
                                         type="range"
