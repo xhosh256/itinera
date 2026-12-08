@@ -156,8 +156,8 @@ const MyEventsPage = () => {
                 <div className="my-events-sidebar">
                     <NavLink className="my-events-sidebar-nav-link" to="/events">
                         <FaCalendarDays size={15} /> Мои события</NavLink>
-                    <NavLink className="my-events-sidebar-nav-link" to="/">
-                        <FaUserGroup size={15} /> Друзья</NavLink>
+                    {/*<NavLink className="my-events-sidebar-nav-link" to="/">*/}
+                    {/*    <FaUserGroup size={15} /> Друзья</NavLink>*/}
                     <NavLink className="my-events-sidebar-nav-link" to="/">
                         <FaHeart size={15} /> Избранные</NavLink>
                 </div>

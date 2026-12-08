@@ -1,0 +1,97 @@
+.search__events__page {
+    padding: 20px 20px 30px;
+}
+
+.search__events__layout {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.search__events__filter > button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 0 8px rgba(15, 23, 42, 0.04);
+    background: none;
+    padding: 4px 0;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.search__events__filter__dropdown {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+
+    transition:
+            border 0.5s ease,
+            box-shadow 0.5s ease,
+            grid-template-rows 0.5s ease,
+            opacity 0.5s ease;
+}
+
+.search__events__filter__dropdown.open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.search__events__filter__dropdown__inner {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.search__events__filter__dropdown__form {
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.search__events__filter__dropdown__form > label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.search__events__filter__dropdown__form input[type="date"] {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--blue-background);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.search__events__filter__dropdown__form input[type="date"]:hover {
+    background: var(--violet-background);
+}
+
+.search__events__filter__dropdown__form input[type="range"] {
+}
+
+.search__events__filter__dropdown__form input[type="text"] {
+    max-width: 150px;
+}
+
+.sort-selector {
+    display: flex;
+    flex-direction: column;
+}
+
+.search__events__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
