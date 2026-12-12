@@ -17,4 +17,6 @@ public interface UserClient {
 
     @GetMapping("/api/v1/users/id/{id}")
     UserResponse findById(@PathVariable Integer id);
+
+
 }

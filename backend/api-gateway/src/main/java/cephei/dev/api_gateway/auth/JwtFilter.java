@@ -36,6 +36,7 @@ public class JwtFilter implements GlobalFilter {
                 path.startsWith("/api/v1/auth/")
                 || path.equals("/api/v1/events/search")
                 || path.equals("/api/v1/events/upcoming")
+                || path.startsWith("/api/v1/users/id")
         ) {
             System.out.println("Skipping auth gateway");
             return chain.filter(exchange);
