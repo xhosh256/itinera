@@ -303,17 +303,17 @@ const MyEventsPage = () => {
                             </div>
                         </div>
 
-                        <div className="my__events__page__upcoming__this__week">
-                            <p> <FaCalendarDays style={{color: "var(--active-text)"}} size={20} /> События этой недели</p>
-                            <div className="my__events__page__upcoming__this__week__events__list">
-                                {dashboard.weeklyEvents.map(event => (
-                                    <div key={event.id}>
-                                        <p>{event.name}</p>
-                                        <p>1 day later</p>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
+                        {/*<div className="my__events__page__upcoming__this__week">*/}
+                        {/*    <p> <FaCalendarDays style={{color: "var(--active-text)"}} size={20} /> События этой недели</p>*/}
+                        {/*    <div className="my__events__page__upcoming__this__week__events__list">*/}
+                        {/*        {dashboard.weeklyEvents.map(event => (*/}
+                        {/*            <div key={event.id}>*/}
+                        {/*                <p>{event.name}</p>*/}
+                        {/*                <p>1 day later</p>*/}
+                        {/*            </div>*/}
+                        {/*        ))}*/}
+                        {/*    </div>*/}
+                        {/*</div>*/}
                     </div>
                 </div>
             </div>

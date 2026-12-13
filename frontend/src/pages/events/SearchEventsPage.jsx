@@ -51,8 +51,6 @@ const SearchEventsPage = () => {
             if(appliedFilters.address) params.append("filterAddress", appliedFilters.address);
             if(appliedFilters.minParticipants) params.append("minParticipants", String(appliedFilters.minParticipants));
 
-            console.log(`${params}`);
-
             const response = await fetch(`http://localhost:8080/api/v1/events/search?${params}`, {
                 method: 'GET',
                 credentials: 'include',
