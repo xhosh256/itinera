@@ -245,32 +245,13 @@ public class EventService {
         dashboard.setPendingInvitations(invitationRepository.getPending(user.id()));
         dashboard.setWeeklyEvents(eventRepository.getWeeklyEvents(
                 user.id(), LocalDateTime.now(), LocalDateTime.now().plusWeeks(1), PageRequest.of(0, 5)
-        ).stream().map(e -> {
-            return eventMapper.toPreviewReadDto(e, null);
-//            return new EventPreviewReadDto(
-//                    e.getId(),
-//                    "undefined",
-//                    e.getName(),
-//                    e.getCapacity(),
-//                    e.getJoined(),
-//                    e.getVisibility()
-//            );
-        }).toList());
+        ).stream().map(e -> eventMapper.toPreviewReadDto(e, null)).toList());
 
         Event nextEvent = eventRepository.getNextEvent(
                 LocalDateTime.now(), user.id(), PageRequest.of(0, 3)
         ).stream().findFirst().orElse(null);
 
         if(nextEvent != null) {
-//            dashboard.setNextEvent(new EventPreviewReadDto(
-//                    nextEvent.getId(),
-//                    "undefined",
-//                    nextEvent.getName(),
-//                    nextEvent.getCapacity(),
-//                    nextEvent.getJoined(),
-//                    nextEvent.getVisibility()
-//            ));
-
             dashboard.setNextEvent(eventMapper.toPreviewReadDto(nextEvent, null));
         } else dashboard.setNextEvent(null);
 

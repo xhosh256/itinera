@@ -39,10 +39,15 @@ public interface EventRepository extends JpaRepository<Event, Long>, JpaSpecific
     MyEventsStatistics getTotal(Integer id);
 
     @Query("""
-        select distinct e from Event e
-        join EventComponent ec on ec.event.id = e.id
-        where (:id member of e.participantIds and 
-            ec.startTime between :now and :nextWeek)
+        select e from Event e
+        where (:id member of e.participantIds and
+            exists (
+                select 1
+                from EventComponent ec
+                where ec.event.id = e.id
+                    and ec.startTime between :now and :nextWeek 
+            )
+        )
     """)
     List<Event> getWeeklyEvents(Integer id, LocalDateTime now, LocalDateTime nextWeek, Pageable pageable);
 

@@ -145,7 +145,7 @@ const MyEventsPage = () => {
 
     if (user === null) return <LoginPage />;
     if(dashboard === null) return <p>Загружаем статистику</p>;
-    const nearestDaysLeft = dashboard.nextEvent && Math.ceil((new Date(dashboard.nextEvent.startTime) - Date.now())/MS_PER_DAY)
+    const nearestDaysLeft = dashboard.nextEvent && Math.floor((new Date(dashboard.nextEvent.startTime) - Date.now())/MS_PER_DAY)
 
     return (
         <div className="my__events__page">
@@ -303,17 +303,17 @@ const MyEventsPage = () => {
                             </div>
                         </div>
 
-                        {/*<div className="my__events__page__upcoming__this__week">*/}
-                        {/*    <p> <FaCalendarDays style={{color: "var(--active-text)"}} size={20} /> События этой недели</p>*/}
-                        {/*    <div className="my__events__page__upcoming__this__week__events__list">*/}
-                        {/*        {dashboard.weeklyEvents.map(event => (*/}
-                        {/*            <div key={event.id}>*/}
-                        {/*                <p>{event.name}</p>*/}
-                        {/*                <p>1 day later</p>*/}
-                        {/*            </div>*/}
-                        {/*        ))}*/}
-                        {/*    </div>*/}
-                        {/*</div>*/}
+                        <div className="my__events__page__upcoming__this__week">
+                            <p> <FaCalendarDays style={{color: "var(--active-text)"}} size={20} /> События этой недели</p>
+                            <div className="my__events__page__upcoming__this__week__events__list">
+                                {dashboard.weeklyEvents.map((event, index) => (
+                                    <div key={event.id}>
+                                        <p>{event.name}</p>
+                                        <p>{daysForm(Math.floor((new Date(event.startTime) - Date.now())/MS_PER_DAY))}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
