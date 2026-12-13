@@ -92,7 +92,7 @@
 .my__events__page__header__info {
     display: flex;
     flex-direction: row;
-    gap: 40px;
+    gap: 10px;
 }
 
 .my__events__page__header__info > div {

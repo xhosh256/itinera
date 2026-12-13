@@ -236,11 +236,12 @@ public class EventService {
     public MyEventsDashboard getStats(String username) {
         UserResponse user = userClient.findByUsername(username);
 
-        MyEventsStatistics statistics = eventRepository.getTotal(user.id());
+        MyEventsStatistics statistics = eventRepository.getTotal(user.id(), LocalDateTime.now());
 
         MyEventsDashboard dashboard = new MyEventsDashboard();
         dashboard.setTotalEvents(statistics.getTotalEvents());
         dashboard.setTotalHostedEvents(statistics.getTotalHostedEvents());
+        dashboard.setTotalFinishedEvents(statistics.getTotalFinishedEvents());
 
         dashboard.setPendingInvitations(invitationRepository.getPending(user.id()));
         dashboard.setWeeklyEvents(eventRepository.getWeeklyEvents(

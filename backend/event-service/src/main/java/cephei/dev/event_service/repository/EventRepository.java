@@ -34,9 +34,20 @@ public interface EventRepository extends JpaRepository<Event, Long>, JpaSpecific
             (select count(*) from Event e where :id member of e.participantIds) 
                 as totalEvents,
             (select count(*) from Event e where e.hostId = :id ) 
-                as totalHostedEvents
+                as totalHostedEvents,
+            (select count(*) from Event e where :id member of e.participantIds
+                and exists (
+                    select 1
+                    from EventComponent ec
+                    where e = ec.event
+                )
+                and not exists (
+                    select 1
+                    from EventComponent ec
+                    where e = ec.event and ec.startTime > :now)
+                ) as totalFinishedEvents
     """)
-    MyEventsStatistics getTotal(Integer id);
+    MyEventsStatistics getTotal(Integer id, LocalDateTime now);
 
     @Query("""
         select e from Event e

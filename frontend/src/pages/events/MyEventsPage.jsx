@@ -10,6 +10,7 @@ import { FaCalendarDays } from "react-icons/fa6";
 import { SlMagnifier } from "react-icons/sl";
 import { SlEnvolope } from "react-icons/sl";
 import { FaArrowRightLong } from "react-icons/fa6";
+import { FaCircleCheck } from "react-icons/fa6";
 import EventPreview from "../../components/EventPreview.jsx";
 import Pagination from "../../components/Pagination.jsx";
 
@@ -189,6 +190,14 @@ const MyEventsPage = () => {
                                     <div>
                                         <p>{dashboard.totalHostedEvents}</p>
                                         <p>Организованны мой</p>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <FaCircleCheck size={25} />
+                                    <div>
+                                        <p>{dashboard.totalFinishedEvents}</p>
+                                        <p>Завершенные</p>
                                     </div>
                                 </div>
                             </div>

@@ -11,6 +11,7 @@ import java.util.List;
 public class MyEventsDashboard{
     public Long totalEvents;
     public Long totalHostedEvents;
+    public Long totalFinishedEvents;
 
     public Long pendingInvitations;
 
