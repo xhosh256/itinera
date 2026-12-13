@@ -1,9 +1,10 @@
 import './EventComponent.css'
 import {Link, useNavigate} from "react-router-dom";
-import {useContext} from "react";
+import {useContext, useState} from "react";
 import AuthContext from "../context/AuthContext.jsx";
 import { BsFillPencilFill } from "react-icons/bs";
 import { BsFillTrashFill } from "react-icons/bs";
+import ConfirmModal from "./ConfirmModal.jsx";
 
 const EventComponent = (props) => {
     const {
@@ -20,6 +21,8 @@ const EventComponent = (props) => {
     const end = new Date(endTime);
 
     const navigate = useNavigate();
+
+    const [isConfirmDelete, setIsConfirmDelete] = useState(false);
 
     const {user, setUser} = useContext(AuthContext);
 
@@ -74,12 +77,21 @@ const EventComponent = (props) => {
                 {user.id === event.hostId && (
                     <>
                         <Link className="edit_btn" to={`/events/${event.id}/components/${componentId}/edit`}> <BsFillPencilFill/> Редактировать</Link>
-                        <button className="delete_btn" onClick={handleDelete}> <BsFillTrashFill/> Удалить</button>
+                        <button className="delete_btn" onClick={() => setIsConfirmDelete(true)}> <BsFillTrashFill/> Удалить</button>
                     </>
                 )}
             </div>
 
-
+            {isConfirmDelete && (
+                <ConfirmModal
+                    onConfirm={handleDelete}
+                    onCancel={() => setIsConfirmDelete(false)}
+                    isOpen={isConfirmDelete}
+                    title={`Вы действительно хотите удалить этот компонент?`}
+                    confirmText="Удалить"
+                    cancelText="Не удалять"
+                />
+            )}
         </div>
     )
 }

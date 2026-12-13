@@ -1,0 +1,85 @@
+.confirm-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 15, 25, 0.55);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: start;
+
+    z-index: 1000;
+}
+
+.confirm-modal {
+    background: white;
+    padding: 20px;
+    position: relative;
+    border-radius: 12px;
+
+    min-width: 400px;
+    max-width: 700px;
+    width: fit-content;
+
+    min-height: 100px;
+    max-height: 300px;
+    height: fit-content;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.confirm-modal-header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.confirm-modal-header p:first-child {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.confirm-modal-header p:last-child {
+    font-size: 16px;
+    color: var(--text-muted)
+
+}
+
+.confirm-modal-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.confirm-modal-actions > button {
+    padding: 6px 8px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 7px;
+    transition: 0.2s ease;
+}
+
+.confirm-modal-actions > button:first-child {
+    color: white;
+    background: var(--primary);
+    border: none;
+}
+
+.confirm-modal-actions > button:first-child:hover {
+    background: var(--primary-hover);
+}
+
+.confirm-modal-actions > button:last-child {
+    color: var(--primary);
+    background: white;
+    border: 1px solid var(--primary);
+}
+
+.confirm-modal-actions > button:last-child:hover {
+    background: var(--violet-background);
+}

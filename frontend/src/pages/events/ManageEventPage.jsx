@@ -12,6 +12,7 @@ import { BsBox } from "react-icons/bs";
 import { BsFillPencilFill } from "react-icons/bs";
 import { BsFillTrashFill } from "react-icons/bs";
 import { FiSend } from "react-icons/fi";
+import ConfirmModal from "../../components/ConfirmModal.jsx";
 
 const ManageEventPage = () => {
     const { id } = useParams();
@@ -19,6 +20,10 @@ const ManageEventPage = () => {
 
     const [event, setEvent] = useState(null);
     const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
+
+    const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+    const [isLeaveOpen, setIsLeaveOpen] = useState(false);
+    const [targetKick, setTargetKick] = useState(null);
 
     const navigate = useNavigate();
 
@@ -115,7 +120,7 @@ const ManageEventPage = () => {
         }))
     }
 
-    const handleKick = async (deleteId, e) => {
+    const handleKick = async (deleteId) => {
         const response = await fetch(`http://localhost:8080/api/v1/events/${event.id}/kicks/${deleteId}`, {
             credentials: "include",
             method: "DELETE",
@@ -202,7 +207,7 @@ const ManageEventPage = () => {
                     <div className="manage__event__sidebar__info">
                         {event.participantIds.includes(user.id) ?
                             <p className="you__take__a__part"> <FaCircleCheck/> Вы учавствуете </p> :
-                            <button onClick={handleJoin} >Учавствовать</button>
+                            <button className="join__button" onClick={handleJoin} >Учавствовать</button>
                         }
 
                         <div className="manage__event__sidebar__participants">
@@ -225,7 +230,7 @@ const ManageEventPage = () => {
                                         </Link>
                                         {(user.id === event.hostId && user.id !== profile.userId) && (<button
                                             className="manage__event__sidebar__participants__kick__button"
-                                            onClick={(e) => handleKick(profile.userId, e)}
+                                            onClick={() => setTargetKick(profile)}
                                         >Выгнать</button>)}
                                     </div>
 
@@ -247,13 +252,13 @@ const ManageEventPage = () => {
                         {event.hostId === user.id && (
                             <div className="manage__event__sidebar__update__buttons">
                                 <Link className="manage__event__sidebar__edit_btn" to={`/events/${event.id}/edit`}> <BsFillPencilFill/> Редактировать</Link>
-                                <button className="manage__event__sidebar__delete_btn" onClick={handleDeleteEvent}> <BsFillTrashFill/> Удалить</button>
+                                <button className="manage__event__sidebar__delete_btn" onClick={() => setIsDeleteOpen(true)}> <BsFillTrashFill/> Удалить</button>
                             </div>
                         )}
                     </div>
 
                     {event.hostId !== user.id && event.participantIds.includes(user.id) && (
-                        <button className="manage__event__sidebar__leave_btn" onClick={handleLeave}>Покинуть событие</button>
+                        <button className="manage__event__sidebar__leave_btn" onClick={() => setIsLeaveOpen(true)}>Покинуть событие</button>
                     )}
 
 
@@ -325,6 +330,45 @@ const ManageEventPage = () => {
                     eventId={event.id}
                     eventName={event.name}
                     onClose={() => setIsInviteModalOpen(false)}
+                />
+            )}
+
+            {isDeleteOpen && (
+                <ConfirmModal
+                    confirmText="Удалить"
+                    cancelText="Не удалять"
+                    isOpen={isDeleteOpen}
+                    title="Вы уверены, что хотите удалить это событие?"
+                    description="После удаления событие больше невозможно будет вернуть"
+                    onConfirm={handleDeleteEvent}
+                    onCancel={() => setIsDeleteOpen(false)}
+                />
+            )}
+
+            {isLeaveOpen && (
+                <ConfirmModal
+                    confirmText="Покинуть"
+                    cancelText="Остаться"
+                    isOpen={isLeaveOpen}
+                    title="Вы уверены, что хотите покинуть это событие?"
+                    description="Вы всегда снова можете вернуться"
+                    onConfirm={handleLeave}
+                    onCancel={() => setIsLeaveOpen(false)}
+                />
+            )}
+
+            {targetKick && (
+                <ConfirmModal
+                    onConfirm={ async () => {
+                        await handleKick(targetKick.userId);
+                        setTargetKick(null);
+                    }}
+                    onCancel={() => setTargetKick(null)}
+                    isOpen={targetKick}
+                    title={`Вы действительно хотите выгнать ${targetKick.firstname}?`}
+                    description="Он(а) может очень сильно расстроиться"
+                    confirmText="Выгнать"
+                    cancelText="Отменить"
                 />
             )}
         </div>

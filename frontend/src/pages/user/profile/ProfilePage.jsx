@@ -14,6 +14,7 @@ import {
 import ItineraStamp from "../../../components/ItineraStamp.jsx";
 import Pagination from "../../../components/Pagination.jsx";
 import ErrorStamp from "../../../components/ErrorStamp.jsx";
+import ConfirmModal from "../../../components/ConfirmModal.jsx";
 
 const ProfilePage = () => {
 
@@ -40,6 +41,9 @@ const ProfilePage = () => {
 
     const [eventsPage, setEventsPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
+
+    const [isConfirmLogoutOpen, setIsConfirmLogoutOpen] = useState(false);
+    const [isConfirmRemoveFriend, setIsConfirmRemoveFriend] = useState(false);
 
     useEffect(() => {
         if(!(user && (user.id === Number(userId)))) return;
@@ -350,13 +354,13 @@ const ProfilePage = () => {
                             myProfile.friendIds.includes(profile.id) &&
                         <button
                             className="remove__friend__button"
-                            onClick={handleRemoveFriend}
+                            onClick={() => setIsConfirmRemoveFriend(true)}
                         >
                             Удалить из друзей
                         </button>}
 
                         {(Number(userId) === user.id) && (
-                            <button className="logout-btn" onClick={handleLogout}>
+                            <button className="logout-btn" onClick={() => setIsConfirmLogoutOpen(true)}>
                                 <FaArrowRightFromBracket size={13}/>
                                 <p>Выйти из аккаунта</p>
                             </button>
@@ -503,6 +507,26 @@ const ProfilePage = () => {
                     </div>
                 </div>
             </div>
+
+            {isConfirmLogoutOpen && (
+                <ConfirmModal
+                    onConfirm={handleLogout}
+                    onCancel={() => setIsConfirmLogoutOpen(false)}
+                    isOpen={isConfirmLogoutOpen}
+                    title="Вы действительно хотите выйти из аккаунта?"
+                    confirmText="Выйти"
+                />
+            )}
+
+            {isConfirmRemoveFriend && (
+                <ConfirmModal
+                    onConfirm={handleRemoveFriend}
+                    onCancel={() => setIsConfirmRemoveFriend(false)}
+                    isOpen={isConfirmRemoveFriend}
+                    title={`Вы действительно хотите удалить ${profile.firstname} из друзей?`}
+                    description={"Он(а) может очень сильно расстроиться"}
+                />
+            )}
         </div>
 
     )

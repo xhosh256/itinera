@@ -75,6 +75,23 @@
     gap: 5px;
 }
 
+.join__button {
+    width: 100%;
+    padding: 8px 10px;
+    background: var(--primary);
+    border: none;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 12px;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.join__button:hover {
+    background: var(--primary-hover);
+}
+
 .manage__event__sidebar__participants__info > p:first-child {
     display: flex;
     flex-direction: row;
