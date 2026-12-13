@@ -23,12 +23,37 @@ const SearchEventsPage = () => {
     const [filterDate, setFilterDate] = useState(null);
     const [minParticipants, setMinParticipants] = useState(1);
     const [filterAddress, setFilterAddress] = useState(null);
-    const [filterSort, setFilterSort] = useState(null);
 
+    const [appliedFilters, setAppliedFilters] = useState({});
+
+    function toJavaLocalDateTime(date) {
+        const pad = (num) => String(num).padStart(2, '0');
+
+        const year = date.getFullYear();
+        const month = pad(date.getMonth() + 1);
+        const day = pad(date.getDate());
+        const hours = pad(date.getHours());
+        const minutes = pad(date.getMinutes());
+        const seconds = pad(date.getSeconds());
+
+        return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`;
+    }
 
     useEffect(() => {
         const fetchEvents = async () => {
-            const response = await fetch(`http://localhost:8080/api/v1/events/search?name=${name}&size=6&page=${page-1}`, {
+            const params = new URLSearchParams({
+                name: name,
+                size: "6",
+                page: String(page-1),
+            });
+
+            if(appliedFilters.date) params.append("filterDate", toJavaLocalDateTime(appliedFilters.date));
+            if(appliedFilters.address) params.append("filterAddress", appliedFilters.address);
+            if(appliedFilters.minParticipants) params.append("minParticipants", String(appliedFilters.minParticipants));
+
+            console.log(`${params}`);
+
+            const response = await fetch(`http://localhost:8080/api/v1/events/search?${params}`, {
                 method: 'GET',
                 credentials: 'include',
                 headers: {
@@ -51,12 +76,19 @@ const SearchEventsPage = () => {
         }
 
         fetchEvents();
-    }, [name, setUser, page]);
+    }, [name, setUser, page, appliedFilters]);
 
     const handleSubmitFilter = (e) => {
         e.preventDefault();
 
+        setPage(1);
+        setAppliedFilters({
+            date: filterDate,
+            minParticipants: minParticipants,
+            address: filterAddress,
+        });
 
+        console.log(appliedFilters);
     }
 
     return (
@@ -100,27 +132,6 @@ const SearchEventsPage = () => {
                                         placeholder="Адрес, город или район"
                                         onChange={(e) => setFilterAddress(e.target.value)}/>
                                 </label>
-
-                                <div>
-                                    <p>Сортировка</p>
-
-                                    <div className="sort-selector">
-                                        <label htmlFor="new">
-                                            <input
-                                                type="radio"
-                                                name="sort"
-                                                id="new"
-                                                onClick={(e) => setFilterSort(e.target.id)}/>
-                                            Сначала новые
-                                        </label>
-
-                                        <label htmlFor="near">
-                                            <input type="radio" name="sort" id="near" onClick={(e) => setFilterSort(e.target.id)}/>
-                                            Скоро начнутся
-                                        </label>
-                                    </div>
-
-                                </div>
 
                                 <button onClick={handleSubmitFilter}>Найти</button>
                             </form>

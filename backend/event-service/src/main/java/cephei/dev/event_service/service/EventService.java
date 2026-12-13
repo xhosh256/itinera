@@ -8,10 +8,13 @@ import cephei.dev.event_service.exception.*;
 import cephei.dev.event_service.mapper.EventMapper;
 import cephei.dev.event_service.repository.EventRepository;
 import cephei.dev.event_service.repository.InvitationRepository;
+import cephei.dev.event_service.specification.EventSpecification;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -167,22 +170,20 @@ public class EventService {
         event.setVisibility(editEventDto.visibility());
     }
 
-    public Page<EventPreviewReadDto> findByName(String name, Pageable pageable) {
-        Page<Event> base = eventRepository.findByNameContainingIgnoreCase(name, pageable);
+    public Page<EventPreviewReadDto> findByName(Pageable pageable, SearchEventsFilter filter) {
+        Specification<Event> spec = Specification
+                .where(EventSpecification.likeName(filter.name()))
+                .and(EventSpecification.onDate(filter.filterDate()))
+                .and(EventSpecification.hasParticipantsAtLeast(filter.minParticipants()))
+                .and(EventSpecification.atAddress(filter.filterAddress()));
+
+
+        Page<Event> base = eventRepository.findAll(spec, pageable);
 
 
         return base.map(e -> {
             UserResponse host = userClient.findById(e.getHostId());
             return eventMapper.toPreviewReadDto(e, host.username());
-
-//            return EventPreviewReadDto.builder()
-//                    .id(e.getId())
-//                    .hostUsername(host.username())
-//                    .name(e.getName())
-//                    .capacity(e.getCapacity())
-//                    .joined(e.getJoined())
-//                    .visibility(e.getVisibility())
-//                    .build();
         });
     }
 
@@ -229,14 +230,6 @@ public class EventService {
         return upcomingEvents.map(e -> {
             UserResponse host = userClient.findById(e.getHostId());
             return eventMapper.toPreviewReadDto(e, host.username());
-//            return EventPreviewReadDto.builder()
-//                    .id(e.getId())
-//                    .hostUsername(host.username())
-//                    .name(e.getName())
-//                    .capacity(e.getCapacity())
-//                    .joined(e.getJoined())
-//                    .visibility(e.getVisibility())
-//                    .build();
         });
     }
 
@@ -302,4 +295,6 @@ public class EventService {
             return eventMapper.toPreviewReadDto(e, host.username());
         });
     }
+
+
 }

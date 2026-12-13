@@ -4,18 +4,19 @@ import cephei.dev.event_service.dto.MyEventsStatistics;
 import cephei.dev.event_service.entity.Event;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
-public interface EventRepository extends JpaRepository<Event, Long> {
+public interface EventRepository extends JpaRepository<Event, Long>, JpaSpecificationExecutor<Event> {
     Page<Event> findAllByHostId(Integer host, Pageable pageable);
 
     Page<Event> findAllByParticipantIdsContaining(Integer participantId, Pageable pageable);
 
-    Page<Event> findByNameContainingIgnoreCase(String name, Pageable pageable);
 
     @Query("""
         SELECT e FROM Event e
@@ -66,4 +67,5 @@ public interface EventRepository extends JpaRepository<Event, Long> {
         where :id member of e.participantIds and e.name like concat('%', :name, '%')
         """)
     Page<Event> findMyJoinedByName(Integer id, String name, Pageable pageable);
+
 }
