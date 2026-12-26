@@ -45,6 +45,14 @@ spring:
               uri: lb://profile-service
               predicates:
                 - Path=/api/v1/friendships/**
+            - id: chat-service
+              uri: lb://chat-service
+              predicates:
+                - Path=/api/v1/chats/**
+            - id: chat-service-ws
+              uri: lb:ws://chat-service
+              predicates:
+                - Path=/ws/**
 jwt:
   secret: ${SECRET_KEY}
   expiration: 3600000

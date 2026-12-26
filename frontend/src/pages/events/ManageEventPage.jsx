@@ -13,6 +13,7 @@ import { BsFillPencilFill } from "react-icons/bs";
 import { BsFillTrashFill } from "react-icons/bs";
 import { FiSend } from "react-icons/fi";
 import ConfirmModal from "../../components/ConfirmModal.jsx";
+import StompContext from "../../context/StompContext.jsx";
 
 const ManageEventPage = () => {
     const { id } = useParams();
@@ -26,6 +27,16 @@ const ManageEventPage = () => {
     const [targetKick, setTargetKick] = useState(null);
 
     const navigate = useNavigate();
+
+    const {client, connected} = useContext(StompContext);
+
+    useEffect(() => {
+        if(!client || !connected) return;
+
+        const subscription = client.subscribe(
+            `/topic/chats/${}`
+        );
+    }, [client, connected]);
 
     useEffect(() => {
         const fetchEvent = async () => {
@@ -309,6 +320,7 @@ const ManageEventPage = () => {
                 </div>
 
 
+                {/*ЧАТТТТТТТТТТТ*/}
                 <div className="manage__event__chat">
                     <div className="manage__event__chat__header">
                         <p>Чат события</p>

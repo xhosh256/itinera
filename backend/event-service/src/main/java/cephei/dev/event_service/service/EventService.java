@@ -1,5 +1,6 @@
 package cephei.dev.event_service.service;
 
+import cephei.dev.event_service.client.ChatClient;
 import cephei.dev.event_service.client.ProfileClient;
 import cephei.dev.event_service.client.UserClient;
 import cephei.dev.event_service.dto.*;
@@ -24,6 +25,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import static org.apache.commons.collections4.FluentIterable.of;
+
 
 @Service
 @Transactional(readOnly = true)
@@ -35,6 +38,7 @@ public class EventService {
     private final EventRepository eventRepository;
     private final InvitationRepository invitationRepository;
     private final ProfileClient profileClient;
+    private final ChatClient chatClient;
 
     @Transactional
     public EventReadDto create(String username, EventCreateRequest eventCreateRequest) {
@@ -43,7 +47,9 @@ public class EventService {
         event.setHostId(user.id());
         event.getParticipantIds().add(user.id());
         ParticipantPreview host = profileClient.findByUserId(user.id());
-        return eventMapper.toReadDto(eventRepository.save(event), username, List.of(host));
+        Event saved = eventRepository.save(event);
+        chatClient.createChat(saved.getId());
+        return eventMapper.toReadDto(saved, username, List.of(host));
     }
 
     @PreAuthorize(

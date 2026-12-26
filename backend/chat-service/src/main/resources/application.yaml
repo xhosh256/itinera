@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: chat-service
+  datasource:
+    url: ${CHAT_URL}
+    username: ${CHAT_DB_USERNAME}
+    password: ${CHAT_DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+server:
+  port: 8481
+jwt:
+  secret: ${SECRET_KEY}
+  expiration: 3600000
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:6767/eureka/
