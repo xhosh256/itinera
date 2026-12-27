@@ -45,6 +45,13 @@ const Chat = (props) => {
         setMessage("");
     }
 
+    const handleKeyDown = (e) => {
+        if(e.key === "Enter") {
+            e.preventDefault();
+            sendMessage();
+        }
+    }
+
     return (
         <div className="manage__event__chat">
             <div className="manage__event__chat__header">
@@ -54,12 +61,16 @@ const Chat = (props) => {
             </div>
 
             <div className="manage__event__chat__message__box">
-                {chatHistory.map((message) => {
+                {chatHistory.map((message, index) => {
                     const myMessage = message.senderUsername === user.username;
 
                     return (
                         <div key={message.id} className={`manage__event__chat__message ${myMessage ? "self" : "align"}`}>
-                            {!myMessage && (<p className="username">@{message.senderUsername}</p>)}
+                            {(!myMessage && (
+                                index === 0 || chatHistory[index - 1].senderUsername !== message.senderUsername
+                            )) && (<p className="username">@{message.senderUsername}</p>)}
+
+
                             <p>{message.content}</p>
                             <p className="time">{new Date(message.createdAt).toLocaleTimeString("ru-RU", {
                                 hours: '2-digit',
@@ -76,6 +87,7 @@ const Chat = (props) => {
                     type="text"
                     placeholder="Написать сообщение..."
                     value={message}
+                    onKeyDown={handleKeyDown}
                     onChange={(e) => setMessage(e.target.value)}
                 />
                 <button
