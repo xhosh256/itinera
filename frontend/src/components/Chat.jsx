@@ -13,7 +13,7 @@ const Chat = (props) => {
 
     const {client, connected} = useContext(StompContext);
     const [message, setMessage] = useState("");
-    const {user} = useContext(AuthContext);
+    const {user, setUser} = useContext(AuthContext);
 
     const [chatHistory, setChatHistory] = useState([]);
 
@@ -30,6 +30,31 @@ const Chat = (props) => {
 
         return () => subscription.unsubscribe();
     }, [client, connected, chatId, participantIds, user]);
+
+    useEffect(() => {
+        if(!user || !participantIds.includes(user.id)) return;
+
+        const fetchHistory = async () => {
+            const response = await fetch(`http://localhost:8080/api/v1/chats/${chatId}/messages`, {
+                method: "GET",
+                credentials: "include"
+            });
+
+            if(response.status === 401) {
+                setUser(null);
+                return;
+            }
+
+            if(!response.ok) {
+                console.error(response.statusText);
+            }
+
+            const data = await response.json();
+            setChatHistory(data);
+        }
+
+        fetchHistory();
+    }, [user, participantIds, chatId])
 
     const sendMessage = () => {
         if(!connected) return;
@@ -73,8 +98,8 @@ const Chat = (props) => {
 
                             <p>{message.content}</p>
                             <p className="time">{new Date(message.createdAt).toLocaleTimeString("ru-RU", {
-                                hours: '2-digit',
-                                minutes: '2-digit',
+                                hour: '2-digit',
+                                minute: '2-digit',
                             })}</p>
                         </div>
                     )

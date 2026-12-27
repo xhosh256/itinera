@@ -1,6 +1,7 @@
 package cephei.dev.chat_service.service;
 
 import cephei.dev.chat_service.client.UserClient;
+import cephei.dev.chat_service.dto.MessageReadDTO;
 import cephei.dev.chat_service.dto.SentMessageDTO;
 import cephei.dev.chat_service.dto.UserResponse;
 import cephei.dev.chat_service.entity.Chat;
@@ -15,6 +16,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 @AllArgsConstructor
@@ -50,5 +52,16 @@ public class MessageService {
         );
 
 
+    }
+
+    @PreAuthorize(
+            "@chatAuthentication.hasAccess(#chatId, authentication.name)"
+    )
+    public List<MessageReadDTO> fetchHistory(Long chatId) {
+        List<Message> history = messageRepository.findAllByChatId(chatId);
+        return history.stream().map(message -> {
+            UserResponse userResponse = userClient.findById(message.getSenderId());
+            return messageMapper.toReadDto(message, userResponse.username());
+        }).toList();
     }
 }

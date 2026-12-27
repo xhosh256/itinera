@@ -29,6 +29,29 @@ public class FeignConfiguration {
                 token = (String) attributes.getAttribute("jwt");
             }
 
+            if(token == null) {
+                ServletRequestAttributes requestAttributes =
+                        (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
+
+                if(requestAttributes != null) {
+                    HttpServletRequest request =
+                            requestAttributes.getRequest();
+
+                    Cookie[] cookies = request.getCookies();
+
+                    if(cookies != null) {
+                        Arrays.stream(cookies)
+                            .filter(c -> c.getName().equals("jwt"))
+                            .findFirst()
+                            .ifPresent(value ->
+                                template.header(
+                                    "Cookie",
+                                    "jwt="+value.getValue()
+                                ));
+                    }
+                }
+            }
+
             if(token != null) {
                 template.header(
                         HttpHeaders.COOKIE,
