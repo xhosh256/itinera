@@ -14,6 +14,7 @@ import { BsFillTrashFill } from "react-icons/bs";
 import { FiSend } from "react-icons/fi";
 import ConfirmModal from "../../components/ConfirmModal.jsx";
 import StompContext from "../../context/StompContext.jsx";
+import Chat from "../../components/Chat.jsx";
 
 const ManageEventPage = () => {
     const { id } = useParams();
@@ -28,15 +29,6 @@ const ManageEventPage = () => {
 
     const navigate = useNavigate();
 
-    const {client, connected} = useContext(StompContext);
-
-    useEffect(() => {
-        if(!client || !connected) return;
-
-        const subscription = client.subscribe(
-            `/topic/chats/${}`
-        );
-    }, [client, connected]);
 
     useEffect(() => {
         const fetchEvent = async () => {
@@ -320,21 +312,10 @@ const ManageEventPage = () => {
                 </div>
 
 
-                {/*ЧАТТТТТТТТТТТ*/}
-                <div className="manage__event__chat">
-                    <div className="manage__event__chat__header">
-                        <p>Чат события</p>
-                        <p>Общайтесь с участниками</p>
-                        <Divider />
-                    </div>
-
-                    <div className="manage__event__chat__form">
-                        <input className="manage__event__chat__input" type="text" placeholder="Написать сообщение..."/>
-                        <button className="manage__event__chat__send__button"><FiSend size={25}/></button>
-                    </div>
-
-
-                </div>
+                <Chat
+                    chatId={id}
+                    participantIds={event.participantIds}
+                />
             </div>
 
             {isInviteModalOpen && (

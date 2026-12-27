@@ -18,7 +18,7 @@ public class ChatService {
     @Transactional
     public void create(Long eventId) {
         Chat chat = new Chat();
-        chat.setEventId(eventId);
+        chat.setId(eventId);
         chat.setCreatedAt(LocalDateTime.now());
         chatRepository.save(chat);
     }

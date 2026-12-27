@@ -52,7 +52,7 @@ spring:
             - id: chat-service-ws
               uri: lb:ws://chat-service
               predicates:
-                - Path=/ws/**
+                - Path=/ws
 jwt:
   secret: ${SECRET_KEY}
   expiration: 3600000
