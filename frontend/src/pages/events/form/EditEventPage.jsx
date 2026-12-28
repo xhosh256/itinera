@@ -16,6 +16,8 @@ const EditEventPage = () => {
     const [capacity, setCapacity] = useState(1);
     const [visibility, setVisibility] = useState("PUBLIC");
 
+    const [errors, setErrors] = useState({});
+
     useEffect(() => {
         const fetchEvent = async () => {
             const response = await fetch(`http://localhost:8080/api/v1/events/${id}`, {
@@ -61,11 +63,14 @@ const EditEventPage = () => {
             return;
         }
 
-        if(!response.ok) {
-            throw new Error(response.statusText);
+        if(response.status === 400) {
+            const data = await response.json();
+            setErrors(data);
+            return;
         }
 
-        console.log(200);
+        setErrors({});
+
         navigate(`/events/${id}`);
     }
 
@@ -74,7 +79,10 @@ const EditEventPage = () => {
             <Header/>
             <div className="edit__event__layout">
                 <form className="edit__event__form" onSubmit={handleChange}>
+                    {errors.name && <p className="error">{errors.name}</p>}
                     <Input value={name} id="name" onChange={(e) => setName(e.target.value)}>Название</Input>
+
+                    {errors.capacity && <p className="error">{errors.capacity}</p>}
                     <Input value={capacity} id="capacity" type='number' onChange={(e) => setCapacity(e.target.value)}>Максимальное количество участников</Input>
                     <Select
                         id="vsibility"

@@ -16,6 +16,8 @@ const CreateEventPage = () => {
     const [capacity, setCapacity] = useState(1);
     const [visibility, setVisibility] = useState("PUBLIC");
 
+    const [errors, setErrors] = useState({});
+
     if (user===null) {
         return <LoginPage />
     }
@@ -37,11 +39,15 @@ const CreateEventPage = () => {
             return <LoginPage />
         }
 
-        if(!response.ok){
-            throw new Error(response.statusText);
+        const event = await response.json();
+
+        if(response.status === 400){
+            setErrors(event);
+            return;
         }
 
-        const event = await response.json();
+        setErrors({});
+
 
         navigate(`/events/${event.id}`);
     }
@@ -52,12 +58,16 @@ const CreateEventPage = () => {
 
             <div className="create__event__layout">
                 <form className="create__event__form" onSubmit={handleCreate}>
+
+                    {errors.name && <p className="error">{errors.name}</p>}
                     <Input
                         id="event-name"
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                     >Название ивента</Input>
+
+                    {errors.capacity && <p className="error">{errors.capacity}</p>}
                     <Input
                         id="event-capacity"
                         type='number'

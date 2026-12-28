@@ -59,6 +59,7 @@ const LoginPage = () => {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                     > Пароль </Input>
+                    {errors.invalidCreds && <p className="error">{errors.invalidCreds}</p>}
                     <button type="submit">Войти</button>
                 </form>
                 <p>Ещё нет аккаунта? <Link to="/auth/register">Регистрация</Link> </p>

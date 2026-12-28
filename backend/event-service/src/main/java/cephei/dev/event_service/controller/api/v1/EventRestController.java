@@ -4,6 +4,7 @@ import cephei.dev.event_service.dto.*;
 import cephei.dev.event_service.entity.EventComponent;
 import cephei.dev.event_service.service.EventService;
 import feign.Param;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -55,7 +56,7 @@ public class EventRestController {
     @ResponseStatus(HttpStatus.CREATED)
     public EventReadDto create(
             @AuthenticationPrincipal String username,
-            @RequestBody EventCreateRequest eventCreateRequest
+            @Valid @RequestBody EventCreateRequest eventCreateRequest
     ) {
         return eventService.create(username, eventCreateRequest);
     }
@@ -122,7 +123,7 @@ public class EventRestController {
     @PutMapping("/{eventId}")
     public ResponseEntity<Void> editEvent(
             @PathVariable("eventId") Long eventId,
-            @RequestBody EditEventDto editEventDto
+            @Valid @RequestBody EditEventDto editEventDto
     ) {
         eventService.editEvent(eventId, editEventDto);
         return ResponseEntity.ok().build();
