@@ -2,6 +2,7 @@ package cephei.dev.profile_service.api.v1;
 
 import cephei.dev.profile_service.dto.*;
 import cephei.dev.profile_service.service.ProfileService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -35,7 +36,7 @@ public class ProfileRestController {
     }
 
     @PutMapping("/{profileId}")
-    public ResponseEntity<Void> editProfile(@PathVariable Integer profileId, @RequestBody ProfileEditDto profileEditDto) {
+    public ResponseEntity<Void> editProfile(@PathVariable Integer profileId, @Valid @RequestBody ProfileEditDto profileEditDto) {
         profileService.editProfile(profileId, profileEditDto);
         return ResponseEntity.status(HttpStatus.OK).build();
     }

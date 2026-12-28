@@ -15,6 +15,7 @@ const EditProfilePage = () => {
     const [birthDate, setBirthDate] = useState(new Date());
     const [bio, setBio] = useState("");
 
+    const [errors, setErrors] = useState({});
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -69,9 +70,13 @@ const EditProfilePage = () => {
             return;
         }
 
-        if(!response.ok) {
-            throw new Error(response.statusText);
+        if(response.status === 400) {
+            const data = await response.json();
+            setErrors(data);
+            return;
         }
+
+        setErrors({});
 
         navigate(`/profile/${user.id}`);
     }
@@ -82,6 +87,8 @@ const EditProfilePage = () => {
 
             <div className="edit__profile__page__layout">
                 <form className="edit__profile__page__form" onSubmit={handleEditProfile}>
+
+                    {errors.firstname && <p className="error">{errors.firstname}</p>}
                     <Input
                         id="firstname"
                         value={firstname}
