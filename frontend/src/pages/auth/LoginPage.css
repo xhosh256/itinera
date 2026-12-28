@@ -57,3 +57,11 @@
 .login__form > button:hover {
     background: var(--primary-hover);
 }
+
+.error {
+    color: var(--danger-text);
+    font-weight: bold;
+    font-size: 12px;
+    display: flex;
+    width: fit-content;
+}

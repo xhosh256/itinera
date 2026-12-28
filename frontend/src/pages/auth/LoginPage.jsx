@@ -12,6 +12,8 @@ const LoginPage = () => {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
 
+    const [errors, setErrors] = useState({});
+
     const handleSubmit = async (e) => {
         e.preventDefault();
 
@@ -26,6 +28,13 @@ const LoginPage = () => {
         )
 
         const user = await response.json();
+
+        if(response.status === 400){
+            setErrors(user);
+            return;
+        }
+        setErrors({});
+
         setUser(user);
         navigate("/");
     }
@@ -35,6 +44,7 @@ const LoginPage = () => {
             <Header />
             <div className="register__page__layout">
                 <form className="login__form" onSubmit={handleSubmit}>
+                    {errors.username && <p className="error">{errors.username}</p>}
                     <Input
                         id="username"
                         type="text"
@@ -42,6 +52,7 @@ const LoginPage = () => {
                         onChange={(e) => setUsername(e.target.value)}
                     >Имя пользователя</Input>
 
+                    {errors.password && <p className="error">{errors.password}</p>}
                     <Input
                         id="password"
                         type="password"

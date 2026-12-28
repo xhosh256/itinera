@@ -15,6 +15,8 @@ const RegisterPage = () => {
     const [firstname, setFirstname] = useState("");
     const [lastname, setLastname] = useState("");
 
+    const [errors, setErrors] = useState({});
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         const response = await fetch(
@@ -28,6 +30,14 @@ const RegisterPage = () => {
         );
 
         const user = await response.json();
+
+        if(response.status === 400) {
+            setErrors(user);
+            return;
+        }
+
+        setErrors({});
+
         setUser(user);
         navigate("/");
     }
@@ -37,6 +47,8 @@ const RegisterPage = () => {
             <Header />
             <div className="register__layout">
                 <form className="register__form" onSubmit={handleSubmit}>
+
+                    {errors.username && <p className="error">{errors.username}</p>}
                     <Input
                         id="username"
                         type="text"
@@ -44,6 +56,7 @@ const RegisterPage = () => {
                         onChange={(e) => setUsername(e.target.value)}
                     >Имя пользователя</Input>
 
+                    {errors.password && <p className="error">{errors.password}</p>}
                     <Input
                         id="password"
                         type="password"
@@ -51,6 +64,7 @@ const RegisterPage = () => {
                         onChange={(e) => setPassword(e.target.value)}
                     >Пароль</Input>
 
+                    {errors.email && <p className="error">{errors.email}</p>}
                     <Input
                         id="email"
                         type="email"
@@ -58,6 +72,7 @@ const RegisterPage = () => {
                         onChange={(e) => setEmail(e.target.value)}
                     >Элекронная почта</Input>
 
+                    {errors.firstname && <p className="error">{errors.firstname}</p>}
                     <Input
                         id="firstname"
                         type="text"

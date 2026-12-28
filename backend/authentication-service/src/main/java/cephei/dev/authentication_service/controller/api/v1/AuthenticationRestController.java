@@ -4,6 +4,7 @@ import cephei.dev.authentication_service.dto.*;
 import cephei.dev.authentication_service.service.AuthenticationService;
 import cephei.dev.authentication_service.service.UserService;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
@@ -28,7 +29,7 @@ public class AuthenticationRestController {
 
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
-    public ResponseEntity<AuthMe> register(@RequestBody RegisterRequest registerDto, HttpServletResponse response) {
+    public ResponseEntity<AuthMe> register(@Valid @RequestBody RegisterRequest registerDto, HttpServletResponse response) {
         ResponseCookie cookie = ResponseCookie.from("jwt", authenticationService.register(registerDto))
                 .httpOnly(true)
                 .secure(false)
@@ -43,7 +44,7 @@ public class AuthenticationRestController {
 
 
     @PostMapping("/login")
-    public ResponseEntity<AuthMe> login(@RequestBody LoginRequest loginRequest, HttpServletResponse response) {
+    public ResponseEntity<AuthMe> login(@Valid @RequestBody LoginRequest loginRequest, HttpServletResponse response) {
 
         ResponseCookie cookie = ResponseCookie.from("jwt", authenticationService.login(loginRequest))
                 .httpOnly(true)
