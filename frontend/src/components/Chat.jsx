@@ -1,6 +1,6 @@
 import Divider from "./Divider.jsx";
 import {FiSend} from "react-icons/fi";
-import {useContext, useEffect, useState} from "react";
+import {useContext, useEffect, useLayoutEffect, useRef, useState} from "react";
 import StompContext from "../context/StompContext.jsx";
 import './Chat.css'
 import AuthContext from "../context/AuthContext.jsx";
@@ -16,6 +16,13 @@ const Chat = (props) => {
     const {user, setUser} = useContext(AuthContext);
 
     const [chatHistory, setChatHistory] = useState([]);
+    const [hasMore, setHasMore] = useState(true);
+    const [oldestMessageId, setOldestMessageId] = useState(null);
+
+    const messageBoxRef = useRef(null);
+    const loadingHistoryRef = useRef(false);
+    const previousScrollHeight = useRef(null);
+    const previousScrollTop = useRef(null);
 
     useEffect(() => {
         if(!client || !connected || !participantIds.includes(user.id)) return;
@@ -34,11 +41,28 @@ const Chat = (props) => {
     useEffect(() => {
         if(!user || !participantIds.includes(user.id)) return;
 
-        const fetchHistory = async () => {
-            const response = await fetch(`http://localhost:8080/api/v1/chats/${chatId}/messages`, {
-                method: "GET",
-                credentials: "include"
+        fetchHistory();
+
+    }, [user, participantIds, chatId])
+
+    const fetchHistory = async () => {
+        if(loadingHistoryRef.current) return;
+
+        try {
+            loadingHistoryRef.current = true;
+            const params = new URLSearchParams({
+                limit: 30
             });
+
+            if(oldestMessageId) {
+                params.set("beforeId", oldestMessageId);
+            }
+
+            const response = await fetch(`http://localhost:8080/api/v1/chats/${chatId}/messages?${params}`,
+                {
+                    method: "GET",
+                    credentials: "include"
+                });
 
             if(response.status === 401) {
                 setUser(null);
@@ -47,14 +71,50 @@ const Chat = (props) => {
 
             if(!response.ok) {
                 console.error(response.statusText);
+                return;
             }
 
             const data = await response.json();
-            setChatHistory(data);
+
+            const element = messageBoxRef.current;
+
+            if (element && oldestMessageId !== null) {
+                previousScrollHeight.current = element.scrollHeight;
+                previousScrollTop.current = element.scrollTop;
+            }
+
+            setChatHistory(prev => [...data.history, ...prev]);
+            setHasMore(data.hasMore);
+
+            if(data.history.length > 0) {
+                setOldestMessageId(data.history[0].id);
+            }
+        } finally {
+            loadingHistoryRef.current = false;
+        }
+    }
+
+    useLayoutEffect(() => {
+        if (
+            !messageBoxRef.current
+        ) return;
+
+        if (
+            previousScrollHeight.current === null &&
+            previousScrollTop.current === null
+        ) {
+            messageBoxRef.current.scrollTop = messageBoxRef.current.scrollHeight;
+
+        } else {
+            messageBoxRef.current.scrollTop = previousScrollTop.current +
+                (messageBoxRef.current.scrollHeight - previousScrollHeight.current);
+
+            previousScrollHeight.current = null;
+            previousScrollTop.current = null;
         }
 
-        fetchHistory();
-    }, [user, participantIds, chatId])
+
+    }, [chatHistory]);
 
     const sendMessage = () => {
         if(!connected) return;
@@ -68,6 +128,16 @@ const Chat = (props) => {
         });
 
         setMessage("");
+    }
+
+    const handleScroll = () => {
+        const element = messageBoxRef.current;
+
+        if(!element) return;
+
+        if(element.scrollTop === 0 && hasMore) {
+            fetchHistory();
+        }
     }
 
     const handleKeyDown = (e) => {
@@ -85,23 +155,47 @@ const Chat = (props) => {
                 <Divider />
             </div>
 
-            <div className="manage__event__chat__message__box">
+            <div
+                className="manage__event__chat__message__box"
+                ref={messageBoxRef}
+                onScroll={handleScroll}
+            >
                 {chatHistory.map((message, index) => {
                     const myMessage = message.senderUsername === user.username;
 
+                    const prevDate = index > 0
+                        ? new Date(chatHistory[index - 1].createdAt).toLocaleDateString("ru-RU", {
+                            day: "2-digit",
+                            month: "long",
+                        })
+                        : null;
+                    const currentDate = new Date(message.createdAt).toLocaleDateString("ru-RU",
+                    {
+                        day: "2-digit",
+                        month: "long",
+                    });
+
                     return (
-                        <div key={message.id} className={`manage__event__chat__message ${myMessage ? "self" : "align"}`}>
-                            {(!myMessage && (
-                                index === 0 || chatHistory[index - 1].senderUsername !== message.senderUsername
-                            )) && (<p className="username">@{message.senderUsername}</p>)}
+                        <div className="manage__event__chat__message__wrapper">
+                            {(index === 0 || (currentDate !== prevDate) ) && (
+                                <p className="date">{currentDate}</p>
+                            )}
+
+                            <div key={message.id} className={`manage__event__chat__message ${myMessage ? "self" : "align"}`}>
+
+                                {(!myMessage && (
+                                    index === 0 || chatHistory[index - 1].senderUsername !== message.senderUsername
+                                )) && (<p className="username">@{message.senderUsername}</p>)}
 
 
-                            <p>{message.content}</p>
-                            <p className="time">{new Date(message.createdAt).toLocaleTimeString("ru-RU", {
-                                hour: '2-digit',
-                                minute: '2-digit',
-                            })}</p>
+                                <p>{message.content}</p>
+                                <p className="time">{new Date(message.createdAt).toLocaleTimeString("ru-RU", {
+                                    hour: '2-digit',
+                                    minute: '2-digit',
+                                })}</p>
+                            </div>
                         </div>
+
                     )
                 })}
             </div>

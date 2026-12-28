@@ -1,6 +1,7 @@
 package cephei.dev.chat_service.service;
 
 import cephei.dev.chat_service.client.UserClient;
+import cephei.dev.chat_service.dto.MessageHistoryDTO;
 import cephei.dev.chat_service.dto.MessageReadDTO;
 import cephei.dev.chat_service.dto.SentMessageDTO;
 import cephei.dev.chat_service.dto.UserResponse;
@@ -11,11 +12,13 @@ import cephei.dev.chat_service.mapper.MessageMapper;
 import cephei.dev.chat_service.repository.ChatRepository;
 import cephei.dev.chat_service.repository.MessageRepository;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -57,11 +60,25 @@ public class MessageService {
     @PreAuthorize(
             "@chatAuthentication.hasAccess(#chatId, authentication.name)"
     )
-    public List<MessageReadDTO> fetchHistory(Long chatId) {
-        List<Message> history = messageRepository.findAllByChatId(chatId);
-        return history.stream().map(message -> {
+    public MessageHistoryDTO fetchHistory(Long chatId, Long beforeId, Integer limit) {
+        List<Message> messages;
+
+        if(beforeId == null) {
+            messages = messageRepository.findFirstHistoryPart(chatId, PageRequest.ofSize(limit + 1));
+        } else {
+            messages = messageRepository.findHistoryPart(chatId, beforeId, PageRequest.ofSize(limit + 1));
+        }
+
+        boolean hasMore = messages.size() == limit + 1;
+
+        if (hasMore) messages.removeLast();
+        Collections.reverse(messages);
+
+        List<MessageReadDTO> history = messages.stream().map(message -> {
             UserResponse userResponse = userClient.findById(message.getSenderId());
             return messageMapper.toReadDto(message, userResponse.username());
         }).toList();
+
+        return new MessageHistoryDTO(history, hasMore);
     }
 }
