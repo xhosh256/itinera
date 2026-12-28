@@ -133,3 +133,17 @@
     align-self: end;
     float: right;
 }
+
+.no__chat__access__block {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    vertical-align: center;
+}
+
+.no__chat__access__message {
+    text-align: center;
+    font-size: 20px;
+    color: var(--text-muted);
+
+}

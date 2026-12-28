@@ -155,65 +155,72 @@ const Chat = (props) => {
                 <Divider />
             </div>
 
-            <div
-                className="manage__event__chat__message__box"
-                ref={messageBoxRef}
-                onScroll={handleScroll}
-            >
-                {chatHistory.map((message, index) => {
-                    const myMessage = message.senderUsername === user.username;
+            {(participantIds.includes(user.id)) ? (
+                <>
+                    <div
+                        className="manage__event__chat__message__box"
+                        ref={messageBoxRef}
+                        onScroll={handleScroll}
+                    >
+                        {chatHistory.map((message, index) => {
+                            const myMessage = message.senderUsername === user.username;
 
-                    const prevDate = index > 0
-                        ? new Date(chatHistory[index - 1].createdAt).toLocaleDateString("ru-RU", {
-                            day: "2-digit",
-                            month: "long",
-                        })
-                        : null;
-                    const currentDate = new Date(message.createdAt).toLocaleDateString("ru-RU",
-                    {
-                        day: "2-digit",
-                        month: "long",
-                    });
+                            const prevDate = index > 0
+                                ? new Date(chatHistory[index - 1].createdAt).toLocaleDateString("ru-RU", {
+                                    day: "2-digit",
+                                    month: "long",
+                                })
+                                : null;
+                            const currentDate = new Date(message.createdAt).toLocaleDateString("ru-RU",
+                                {
+                                    day: "2-digit",
+                                    month: "long",
+                                });
 
-                    return (
-                        <div className="manage__event__chat__message__wrapper">
-                            {(index === 0 || (currentDate !== prevDate) ) && (
-                                <p className="date">{currentDate}</p>
-                            )}
+                            return (
+                                <div className="manage__event__chat__message__wrapper">
+                                    {(index === 0 || (currentDate !== prevDate) ) && (
+                                        <p className="date">{currentDate}</p>
+                                    )}
 
-                            <div key={message.id} className={`manage__event__chat__message ${myMessage ? "self" : "align"}`}>
+                                    <div key={message.id} className={`manage__event__chat__message ${myMessage ? "self" : "align"}`}>
 
-                                {(!myMessage && (
-                                    index === 0 || chatHistory[index - 1].senderUsername !== message.senderUsername
-                                )) && (<p className="username">@{message.senderUsername}</p>)}
+                                        {(!myMessage && (
+                                            index === 0 || chatHistory[index - 1].senderUsername !== message.senderUsername
+                                        )) && (<p className="username">@{message.senderUsername}</p>)}
 
 
-                                <p>{message.content}</p>
-                                <p className="time">{new Date(message.createdAt).toLocaleTimeString("ru-RU", {
-                                    hour: '2-digit',
-                                    minute: '2-digit',
-                                })}</p>
-                            </div>
-                        </div>
+                                        <p>{message.content}</p>
+                                        <p className="time">{new Date(message.createdAt).toLocaleTimeString("ru-RU", {
+                                            hour: '2-digit',
+                                            minute: '2-digit',
+                                        })}</p>
+                                    </div>
+                                </div>
 
-                    )
-                })}
-            </div>
+                            )
+                        })}
+                    </div>
 
-            <div className="manage__event__chat__form">
-                <input
-                    className="manage__event__chat__input"
-                    type="text"
-                    placeholder="Написать сообщение..."
-                    value={message}
-                    onKeyDown={handleKeyDown}
-                    onChange={(e) => setMessage(e.target.value)}
-                />
-                <button
-                    className="manage__event__chat__send__button"
-                    onClick={sendMessage}
-                ><FiSend size={25}/></button>
-            </div>
+                    <div className="manage__event__chat__form">
+                        <input
+                            className="manage__event__chat__input"
+                            type="text"
+                            placeholder="Написать сообщение..."
+                            value={message}
+                            onKeyDown={handleKeyDown}
+                            onChange={(e) => setMessage(e.target.value)}
+                        />
+                        <button
+                            className="manage__event__chat__send__button"
+                            onClick={sendMessage}
+                        ><FiSend size={25}/></button>
+                    </div>
+                </>
+                ) :
+                <div className="no__chat__access__block">
+                    <p className="no__chat__access__message">Доступ к чату есть только у участников данного события</p>
+                </div>}
         </div>
     )
 }
